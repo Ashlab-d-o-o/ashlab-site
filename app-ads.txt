@@ -1,0 +1,14 @@
+# app-ads.txt for ashlab d.o.o. (https://ashlab.si/app-ads.txt)
+#
+# Upload this file to the root of the developer website listed in Google Play Console:
+#   https://ashlab.si/app-ads.txt
+#
+# Before uploading:
+#   1. Open Google AdMob -> Apps -> View all apps -> app-ads.txt -> "How to set up app-ads.txt".
+#   2. Replace pub-0000000000000000 below with your real AdMob Publisher ID (16 digits).
+#   3. Verify HTTP 200 with Content-Type: text/plain at https://ashlab.si/app-ads.txt.
+#   4. Ensure Developer website in Google Play Console (Store settings) is set to https://ashlab.si.
+#
+# Note: Google AdMob TAG Certification Authority ID is always f08c47fec0942fa0.
+
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0

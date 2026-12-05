@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Flock Haven: Sheep Puzzle — a calm sliding puzzle for Android</title>
+  <meta name="description" content="Swipe one sheep and the whole flock slides. Guide every flock home in Flock Haven: Sheep Puzzle — 80 curated levels across four seasons, a daily puzzle, 1,000 bonus puzzles, no timers. Android." />
+  <link rel="canonical" href="https://ashlab.si/flock-haven/" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#cfeafc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121611" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ashlab" />
+  <meta property="og:title" content="Flock Haven: Sheep Puzzle" />
+  <meta property="og:description" content="Swipe one sheep and the whole flock slides. A calm, clever puzzle across four seasons — no timers, no rush." />
+  <meta property="og:url" content="https://ashlab.si/flock-haven/" />
+  <meta property="og:image" content="https://ashlab.si/flock-haven/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Flock Haven: Sheep Puzzle",
+    "url": "https://ashlab.si/flock-haven/",
+    "image": "https://ashlab.si/flock-haven/icon.png",
+    "operatingSystem": "Android 8.0 or later",
+    "applicationCategory": "GameApplication",
+    "applicationSubCategory": "Puzzle",
+    "inLanguage": ["en", "de", "fr", "es", "pt-BR", "ja", "ko", "ru"],
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "ashlab", "legalName": "ASHLAB d.o.o.", "url": "https://ashlab.si/" }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #fbf8f1;
+      --bg-tint: #f4efe2;
+      --surface: #ffffff;
+      --surface-2: #f6f2e8;
+      --ink: #1f2a1b;
+      --muted: #56614d;
+      --line: #e6dfcd;
+      --accent: #3f7d2c;
+      --accent-strong: #2f6420;
+      --accent-soft: #e8f2df;
+      --on-accent: #ffffff;
+      --store: #1f2a1b;
+      --on-store: #ffffff;
+      --mark: #2f6420;
+      --mark-ink: #fbf8f1;
+      --sky-1: #84c5ef;
+      --sky-2: #d8effd;
+      --sun: #fff3b8;
+      --hill-far: #b4de90;
+      --hill-mid: #8ec865;
+      --hill-near: #62a840;
+      --cloud: #ffffff;
+      --grass-a: #a6d675;
+      --grass-b: #98cb67;
+      --wood: #b07a45;
+      --wood-dark: #7a4e24;
+      --rock: #a9a69c;
+      --rock-hi: #d3d0c6;
+      --rock-lo: #7f7c73;
+      --spring: #79c25b;
+      --summer: #e9b437;
+      --autumn: #dc7a35;
+      --winter: #7fb0dc;
+      --shadow-sm: 0 1px 2px rgba(31, 42, 27, 0.06);
+      --shadow: 0 1px 2px rgba(31, 42, 27, 0.05), 0 14px 36px rgba(31, 42, 27, 0.10);
+      --radius: 22px;
+      --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-display: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121611;
+        --bg-tint: #161c14;
+        --surface: #1a2118;
+        --surface-2: #20291d;
+        --ink: #eef2e8;
+        --muted: #a9b4a1;
+        --line: #2c3628;
+        --accent: #86c763;
+        --accent-strong: #a4da86;
+        --accent-soft: #233220;
+        --on-accent: #10200a;
+        --store: #eef2e8;
+        --on-store: #121611;
+        --mark: #86c763;
+        --mark-ink: #10200a;
+        --sky-1: #1f2d4a;
+        --sky-2: #3a4e78;
+        --sun: #f3e7b0;
+        --hill-far: #35602a;
+        --hill-mid: #2b5122;
+        --hill-near: #213f1a;
+        --cloud: #56698f;
+        --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 16px 40px rgba(0, 0, 0, 0.38);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    img, svg { display: block; max-width: 100%; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    a:hover { color: var(--accent-strong); }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+    .skip {
+      position: absolute; left: 16px; top: -48px; z-index: 50;
+      background: var(--surface); color: var(--ink); padding: 10px 14px; border-radius: 10px; box-shadow: var(--shadow);
+    }
+    .skip:focus { top: 12px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+      border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+    .brand:hover { color: var(--ink); }
+    .brand-mark { width: 30px; height: 30px; flex: none; }
+    .brand-mark .mk-bg { fill: var(--mark); }
+    .brand-mark .mk-dot { fill: var(--mark-ink); opacity: 0.26; }
+    .brand-mark .mk-trail { fill: var(--mark-ink); opacity: 0.38; }
+    .brand-mark .mk-tile { fill: var(--mark-ink); }
+    .brand-name { font-family: var(--font-display); font-weight: 750; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .brand-sep { color: var(--line); font-weight: 400; margin: 0 2px; }
+    .brand-game { color: var(--muted); font-weight: 650; font-size: 0.98rem; }
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; padding: 8px 12px; border-radius: 10px; }
+    .nav-links a:hover { color: var(--ink); background: var(--surface-2); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 12px 22px; border-radius: 14px;
+      font-weight: 700; font-size: 1rem; text-decoration: none; line-height: 1.2;
+      border: 1px solid transparent; transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-primary:hover { background: var(--accent-strong); color: var(--on-accent); }
+    .btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line); box-shadow: var(--shadow-sm); }
+    .btn-ghost:hover { color: var(--ink); background: var(--surface-2); }
+    .btn-store { background: var(--store); color: var(--on-store); padding: 10px 22px 10px 18px; gap: 12px; text-align: left; }
+    .btn-store:hover { color: var(--on-store); }
+    .btn-store svg { width: 26px; height: 26px; flex: none; }
+    .btn-store small { display: block; font-size: 0.72rem; font-weight: 600; opacity: 0.8; letter-spacing: 0.02em; }
+    .btn-store b { display: block; font-size: 1.08rem; letter-spacing: -0.01em; }
+    .btn-sm { min-height: 40px; padding: 8px 16px; font-size: 0.92rem; border-radius: 12px; }
+
+    /* Hero */
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 70%, var(--bg) 100%);
+      padding: 64px 0 120px;
+    }
+    .hero-scene { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .hero-scene .sun { fill: var(--sun); opacity: 0.9; }
+    .hero-scene .cloud { fill: var(--cloud); opacity: 0.9; }
+    .hero-scene .h-far { fill: var(--hill-far); }
+    .hero-scene .h-mid { fill: var(--hill-mid); }
+    .hero-scene .h-near { fill: var(--hill-near); }
+    .hero-scene .h-base { fill: var(--bg); }
+    .drift { animation: drift 20s ease-in-out infinite alternate; }
+    .drift.slow { animation-duration: 28s; }
+    @keyframes drift { from { transform: translateX(-12px); } to { transform: translateX(16px); } }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 48px; align-items: center; }
+    .app-id { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .app-icon { width: 76px; height: 76px; border-radius: 20px; box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 12px 28px rgba(31, 42, 27, 0.25); }
+    .tagrow { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700;
+      color: var(--ink); background: color-mix(in srgb, var(--surface) 78%, transparent);
+      border: 1px solid color-mix(in srgb, var(--line) 80%, transparent); border-radius: 999px; padding: 5px 11px;
+    }
+    .pill.status { color: var(--accent-strong); background: var(--accent-soft); border-color: transparent; }
+    h1 {
+      text-wrap: balance;
+      font-family: var(--font-display); font-weight: 800; letter-spacing: -0.035em;
+      font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; margin: 0 0 18px;
+    }
+    h1 .sub { display: block; color: var(--accent-strong); font-size: 0.56em; letter-spacing: -0.02em; margin-top: 8px; }
+    @media (prefers-color-scheme: dark) { h1 .sub { color: var(--accent); } }
+    .lede { font-size: clamp(1.08rem, 1.7vw, 1.28rem); color: var(--ink); opacity: 0.86; max-width: 32em; margin: 0 0 30px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .fineprint { margin: 18px 0 0; font-size: 0.86rem; color: var(--ink); opacity: 0.72; }
+    .fineprint span + span::before { content: "·"; margin: 0 8px; opacity: 0.6; }
+
+    .board-wrap { position: relative; max-width: 440px; justify-self: center; width: 100%; }
+    .board {
+      width: 100%; height: auto; filter: drop-shadow(0 22px 34px rgba(31, 42, 27, 0.28));
+      animation: float 7s ease-in-out infinite;
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-8px) rotate(-1.2deg); } }
+    .board .g-a { fill: var(--grass-a); }
+    .board .g-b { fill: var(--grass-b); }
+    .board .frame { fill: var(--wood); stroke: var(--wood-dark); stroke-width: 3; }
+    .board .rock { fill: var(--rock); }
+    .board .rock-hi { fill: var(--rock-hi); }
+    .board .rock-lo { fill: var(--rock-lo); opacity: 0.55; }
+    .board .ghost { opacity: 0.34; }
+    .board .slide-line { stroke: #ffffff; stroke-width: 4; stroke-linecap: round; opacity: 0.75; }
+    .board .arrow { fill: #ffffff; stroke: #3a2a1c; stroke-width: 3; stroke-linejoin: round; }
+    .board .tap { fill: none; stroke: #ffffff; stroke-width: 3; opacity: 0.9; }
+    .chip-float {
+      position: absolute; display: inline-flex; align-items: center; gap: 8px;
+      background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 14px;
+      padding: 9px 13px; font-size: 0.86rem; font-weight: 700; box-shadow: var(--shadow); white-space: nowrap;
+    }
+    .chip-float .stars { color: #e9a92a; letter-spacing: 2px; }
+    .chip-a { left: 10%; bottom: -14px; }
+    .chip-b { right: -8px; top: -10px; }
+
+    /* Sections */
+    section { scroll-margin-top: 84px; }
+    .section { padding: 88px 0; }
+    .section.tint { background: var(--bg-tint); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .section-head { max-width: 760px; margin-bottom: 44px; }
+    .section-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+    .kicker { font-size: 0.82rem; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+    h2 { text-wrap: balance; font-family: var(--font-display); font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 14px; font-weight: 800; }
+    .section-head p { color: var(--muted); margin: 0; font-size: 1.08rem; }
+
+    /* How it plays */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: step; list-style: none; margin: 0; padding: 0; }
+    .step { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .step-art { background: linear-gradient(180deg, color-mix(in srgb, var(--grass-a) 40%, var(--surface)), color-mix(in srgb, var(--grass-b) 55%, var(--surface))); padding: 18px; }
+    .step-art svg { width: 100%; height: auto; }
+    .step-body { padding: 20px 22px 24px; }
+    .step-body h3 { margin: 0 0 6px; font-size: 1.12rem; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+    .step-body h3::before {
+      counter-increment: step; content: counter(step);
+      display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--accent); color: var(--on-accent); font-size: 0.9rem; font-weight: 800; flex: none;
+    }
+    .step-body p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+    .mini .g-a { fill: var(--grass-a); }
+    .mini .g-b { fill: var(--grass-b); }
+    .mini .rock { fill: var(--rock); }
+    .mini .rock-hi { fill: var(--rock-hi); }
+    .mini .line { stroke: #ffffff; stroke-width: 3.5; stroke-linecap: round; opacity: 0.8; }
+    .mini .arrow { fill: #ffffff; stroke: #3a2a1c; stroke-width: 2.5; stroke-linejoin: round; }
+    .mini .ghost { opacity: 0.34; }
+    .mini .check { fill: var(--accent); }
+
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .feature { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; box-shadow: var(--shadow-sm); }
+    .feature .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong); margin-bottom: 16px; }
+    .feature .ic svg { width: 24px; height: 24px; }
+    .feature h3 { margin: 0 0 6px; font-size: 1.05rem; letter-spacing: -0.01em; }
+    .feature p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    /* Chapters */
+    .chapters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+    .chapter {
+      position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 18px 18px 18px 22px; overflow: hidden;
+    }
+    .chapter::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--season); }
+    .chapter .num { font-size: 0.78rem; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .chapter h3 { margin: 4px 0 4px; font-size: 1.1rem; letter-spacing: -0.01em; }
+    .chapter p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .chapter .season {
+      position: absolute; right: 14px; top: 16px; font-size: 0.74rem; font-weight: 750; letter-spacing: 0.04em;
+      color: var(--ink); background: color-mix(in srgb, var(--season) 22%, var(--surface)); border-radius: 999px; padding: 3px 9px;
+    }
+    .spring { --season: var(--spring); }
+    .summer { --season: var(--summer); }
+    .autumn { --season: var(--autumn); }
+    .winter { --season: var(--winter); }
+    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 22px; }
+    .mode {
+      display: flex; gap: 18px; align-items: flex-start; padding: 24px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+    }
+    .mode .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent-strong); flex: none; }
+    .mode .ic svg { width: 26px; height: 26px; }
+    .mode h3 { margin: 0 0 6px; font-size: 1.12rem; }
+    .mode p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+    /* Fair play */
+    .fair { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: stretch; }
+    .promise-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+    .promise-list li { display: flex; gap: 14px; align-items: flex-start; }
+    .promise-list .tick { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-strong); display: grid; place-items: center; flex: none; margin-top: 1px; }
+    .promise-list .tick svg { width: 16px; height: 16px; }
+    .promise-list b { display: block; }
+    .promise-list span { color: var(--muted); font-size: 0.97rem; }
+    .free-card { background: var(--surface); border: 1px solid var(--line); border-radius: 26px; padding: 30px; box-shadow: var(--shadow); }
+    .free-card h3 { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: -0.02em; margin: 0 0 10px; }
+    .free-card p { margin: 0 0 18px; color: var(--muted); }
+    .tiers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .tiers li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); font-size: 0.95rem; }
+    .tiers b { font-weight: 750; white-space: nowrap; }
+    .tiers span { color: var(--muted); text-align: right; }
+
+    /* Languages */
+    .langs { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; list-style: none; margin: 0; padding: 0; }
+    .langs li { padding: 9px 16px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-weight: 650; font-size: 0.97rem; }
+
+    /* FAQ */
+    .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
+    .faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 0 22px; box-shadow: var(--shadow-sm); }
+    .faq summary {
+      cursor: pointer; list-style: none; padding: 20px 0; font-weight: 700; font-size: 1.05rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after {
+      content: ""; width: 12px; height: 12px; flex: none; border-right: 2.5px solid var(--muted); border-bottom: 2.5px solid var(--muted);
+      transform: rotate(45deg) translate(-3px, -3px); transition: transform 0.2s ease;
+    }
+    .faq details[open] summary::after { transform: rotate(225deg) translate(-3px, -3px); }
+    .faq details p { margin: 0 0 20px; color: var(--muted); }
+
+    /* Support band */
+    .band {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+      padding: 36px 40px; border-radius: 28px; color: #fff;
+      background: linear-gradient(135deg, #3f7d2c, #2a5a1c);
+      box-shadow: var(--shadow);
+    }
+    .band h2 { color: #fff; margin: 0 0 6px; font-size: clamp(1.5rem, 2.6vw, 2rem); }
+    .band p { margin: 0; color: rgba(255, 255, 255, 0.86); }
+    .band .btn-light { background: #fff; color: #1f2a1b; }
+    .band .btn-light:hover { color: #1f2a1b; background: #f2f7ee; }
+    .band .btn-outline { background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.55); }
+    .band .btn-outline:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+
+    /* Footer */
+    .site-footer { padding: 40px 0 48px; color: var(--muted); font-size: 0.92rem; }
+    .footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; border-top: 1px solid var(--line); padding-top: 28px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 0; padding: 0; }
+    .footer-links a { color: var(--muted); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); text-decoration: underline; }
+    .legal { margin-top: 18px; font-style: normal; font-size: 0.84rem; line-height: 1.75; color: var(--muted); }
+    .legal div { display: flex; flex-wrap: wrap; column-gap: 0; }
+    .legal strong { color: var(--ink); font-weight: 700; }
+    .legal div > * + *::before { content: "·"; margin: 0 9px; opacity: 0.55; }
+    .legal a { color: var(--muted); text-decoration: none; }
+    .legal a:hover { color: var(--ink); text-decoration: underline; }
+    @media (max-width: 560px) { .legal div { flex-direction: column; } .legal div + div { margin-top: 6px; } .legal div > * + *::before { content: none; } }
+    .footer-brand { display: inline-flex; align-items: center; gap: 10px; }
+    .footer-brand .brand-mark { width: 22px; height: 22px; }
+
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .fair { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .steps { grid-template-columns: 1fr; }
+      .modes { grid-template-columns: 1fr; }
+      .nav-links li.opt { display: none; }
+      .brand-sep, .brand-game { display: none; }
+    }
+    @media (max-width: 560px) {
+      body { font-size: 16px; }
+      .wrap { padding: 0 16px; }
+      .hero { padding: 40px 0 96px; }
+      .section { padding: 64px 0; }
+      .features, .chapters { grid-template-columns: 1fr; }
+      .chip-a { left: 0; }
+      .hero-scene .drift { display: none; }
+      .chip-b { right: 0; }
+      .band { padding: 28px 22px; }
+      .cta-row { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .tiers li { flex-direction: column; gap: 2px; }
+      .tiers span { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .drift, .board { animation: none; }
+      .btn { transition: none; }
+      .btn:hover { transform: none; }
+      .faq summary::after { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Shared drawings: sheep for cream and blue flocks, pens and rocks. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="sheep" viewBox="0 0 64 64">
+        <g style="fill: var(--wool-line)">
+          <circle cx="20" cy="27" r="12.4" /><circle cx="32" cy="20" r="13.4" /><circle cx="44" cy="27" r="12.4" />
+          <circle cx="23" cy="39" r="12.4" /><circle cx="41" cy="39" r="12.4" /><circle cx="32" cy="32" r="14.4" />
+        </g>
+        <g style="fill: var(--wool)">
+          <circle cx="20" cy="27" r="10.4" /><circle cx="32" cy="20" r="11.4" /><circle cx="44" cy="27" r="10.4" />
+          <circle cx="23" cy="39" r="10.4" /><circle cx="41" cy="39" r="10.4" /><circle cx="32" cy="32" r="12.4" />
+        </g>
+        <g style="fill: var(--wool-hi)" opacity="0.9">
+          <circle cx="27" cy="16" r="4" /><circle cx="18" cy="23" r="3.2" /><circle cx="38" cy="15" r="3" />
+        </g>
+        <ellipse cx="20.5" cy="41" rx="4.6" ry="3" fill="#d99f72" stroke="#7c5236" stroke-width="1.6" transform="rotate(-24 20.5 41)" />
+        <ellipse cx="43.5" cy="41" rx="4.6" ry="3" fill="#d99f72" stroke="#7c5236" stroke-width="1.6" transform="rotate(24 43.5 41)" />
+        <ellipse cx="32" cy="43" rx="10" ry="9" fill="#e2ae80" stroke="#7c5236" stroke-width="1.8" />
+        <g stroke-width="1.6">
+          <circle cx="27.5" cy="35.5" r="4" style="fill: var(--wool); stroke: var(--wool-line)" />
+          <circle cx="32" cy="34" r="4.6" style="fill: var(--wool); stroke: var(--wool-line)" />
+          <circle cx="36.5" cy="35.5" r="4" style="fill: var(--wool); stroke: var(--wool-line)" />
+        </g>
+        <circle cx="28.4" cy="43.5" r="1.9" fill="#2b1d17" /><circle cx="35.6" cy="43.5" r="1.9" fill="#2b1d17" />
+        <circle cx="28.9" cy="42.9" r="0.6" fill="#ffffff" /><circle cx="36.1" cy="42.9" r="0.6" fill="#ffffff" />
+        <ellipse cx="25.5" cy="47" rx="2.2" ry="1.3" fill="#f49a8c" opacity="0.7" /><ellipse cx="38.5" cy="47" rx="2.2" ry="1.3" fill="#f49a8c" opacity="0.7" />
+        <path d="M30 48.2q2 1.6 4 0" fill="none" stroke="#7c5236" stroke-width="1.4" stroke-linecap="round" />
+      </symbol>
+      <symbol id="rock" viewBox="0 0 64 64">
+        <ellipse cx="32" cy="46" rx="22" ry="7" fill="#000" opacity="0.12" />
+        <path class="rock" d="M12 42c-2-9 4-18 13-21 6-2 13-1 19 3 7 5 9 12 7 19-2 4-7 6-19 6-11 0-18-2-20-7z" style="fill: var(--rock)" />
+        <path d="M18 30c3-5 9-8 15-8" fill="none" style="stroke: var(--rock-hi)" stroke-width="4" stroke-linecap="round" />
+        <path d="M44 46c4-2 6-5 6-9" fill="none" style="stroke: var(--rock-lo)" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="../" aria-label="ashlab home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="mk-bg" width="32" height="32" rx="9" />
+          <rect class="mk-dot" x="6" y="6.5" width="5" height="5" rx="2" />
+          <rect class="mk-dot" x="13.5" y="6.5" width="5" height="5" rx="2" />
+          <rect class="mk-dot" x="21" y="6.5" width="5" height="5" rx="2" />
+          <rect class="mk-trail" x="6" y="13.5" width="15" height="5" rx="2.5" />
+          <rect class="mk-tile" x="20" y="13.5" width="6" height="5" rx="2" />
+          <rect class="mk-dot" x="6" y="20.5" width="5" height="5" rx="2" />
+          <rect class="mk-dot" x="13.5" y="20.5" width="5" height="5" rx="2" />
+          <rect class="mk-dot" x="21" y="20.5" width="5" height="5" rx="2" />
+        </svg>
+        <span class="brand-name">ashlab</span><span class="brand-sep">/</span><span class="brand-game">Flock Haven</span>
+      </a>
+      <ul class="nav-links">
+        <li class="opt"><a href="#how">How it plays</a></li>
+        <li class="opt"><a href="#features">Features</a></li>
+        <li class="opt"><a href="#faq">FAQ</a></li>
+        <li><a href="#support">Support</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="hero-scene" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle class="sun" cx="1180" cy="120" r="70" />
+        <g class="drift c1"><g class="cloud"><ellipse cx="250" cy="120" rx="80" ry="26" /><circle cx="220" cy="106" r="32" /><circle cx="272" cy="96" r="40" /></g></g>
+        <g class="drift slow"><g class="cloud"><ellipse cx="980" cy="210" rx="64" ry="20" /><circle cx="958" cy="198" r="24" /><circle cx="1000" cy="190" r="30" /></g></g>
+        <g class="drift"><g class="cloud"><ellipse cx="640" cy="80" rx="50" ry="16" /><circle cx="626" cy="72" r="18" /><circle cx="656" cy="66" r="22" /></g></g>
+        <path class="h-far" d="M0 560 C 200 500 420 494 640 530 C 860 566 1080 520 1440 470 L1440 760 L0 760 Z" />
+        <path class="h-mid" d="M0 616 C 240 576 480 580 720 610 C 960 640 1200 620 1440 590 L1440 760 L0 760 Z" />
+        <path class="h-near" d="M0 668 C 300 640 600 646 900 664 C 1100 676 1300 668 1440 656 L1440 760 L0 760 Z" />
+        <path class="h-base" d="M0 724 C 400 708 1000 708 1440 720 L1440 760 L0 760 Z" />
+      </svg>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="app-id">
+            <img class="app-icon" src="icon.png" alt="Flock Haven app icon" width="76" height="76" />
+            <div class="tagrow">
+              <span class="pill status">Coming soon</span>
+              <span class="pill">Puzzle</span>
+              <span class="pill">Android</span>
+            </div>
+          </div>
+          <h1 id="hero-title">Flock Haven<span class="sub">Sheep Puzzle</span></h1>
+          <p class="lede">
+            Swipe one sheep and the whole flock slides until something stops it. Bring every woolly flock home in a calm,
+            clever puzzle across four seasons.
+          </p>
+          <div class="cta-row">
+            <!-- At launch, change "Coming soon to" to "Get it on". -->
+            <a class="btn btn-store" href="https://play.google.com/store/apps/details?id=si.ashlab.flockhaven" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 3.6c-.6-.4-1.5 0-1.5.8v15.2c0 .8.9 1.2 1.5.8l12.3-7.6c.6-.4.6-1.2 0-1.6L6.5 3.6z" /></svg>
+              <span><small>Coming soon to</small><b>Google Play</b></span>
+            </a>
+            <a class="btn btn-ghost" href="#how">How it plays</a>
+          </div>
+          <p class="fineprint"><span>Free to play</span><span>Optional one-time purchases</span><span>Contains ads</span><span>Android 8.0+</span></p>
+        </div>
+
+        <div class="board-wrap">
+          <svg class="board" viewBox="0 0 340 340" role="img" aria-labelledby="board-title">
+            <title id="board-title">A Flock Haven puzzle: two cream sheep slide right together into their pen; a blue sheep waits near its own pen.</title>
+            <defs>
+              <clipPath id="board-clip"><rect x="20" y="20" width="300" height="300" rx="16" /></clipPath>
+            </defs>
+            <rect class="frame" x="6" y="6" width="328" height="328" rx="28" />
+            <g clip-path="url(#board-clip)">
+              <!-- grass -->
+              <g>
+                <rect class="g-a" x="20" y="20" width="60" height="60" /><rect class="g-b" x="80" y="20" width="60" height="60" /><rect class="g-a" x="140" y="20" width="60" height="60" /><rect class="g-b" x="200" y="20" width="60" height="60" /><rect class="g-a" x="260" y="20" width="60" height="60" />
+                <rect class="g-b" x="20" y="80" width="60" height="60" /><rect class="g-a" x="80" y="80" width="60" height="60" /><rect class="g-b" x="140" y="80" width="60" height="60" /><rect class="g-a" x="200" y="80" width="60" height="60" /><rect class="g-b" x="260" y="80" width="60" height="60" />
+                <rect class="g-a" x="20" y="140" width="60" height="60" /><rect class="g-b" x="80" y="140" width="60" height="60" /><rect class="g-a" x="140" y="140" width="60" height="60" /><rect class="g-b" x="200" y="140" width="60" height="60" /><rect class="g-a" x="260" y="140" width="60" height="60" />
+                <rect class="g-b" x="20" y="200" width="60" height="60" /><rect class="g-a" x="80" y="200" width="60" height="60" /><rect class="g-b" x="140" y="200" width="60" height="60" /><rect class="g-a" x="200" y="200" width="60" height="60" /><rect class="g-b" x="260" y="200" width="60" height="60" />
+                <rect class="g-a" x="20" y="260" width="60" height="60" /><rect class="g-b" x="80" y="260" width="60" height="60" /><rect class="g-a" x="140" y="260" width="60" height="60" /><rect class="g-b" x="200" y="260" width="60" height="60" /><rect class="g-a" x="260" y="260" width="60" height="60" />
+              </g>
+              <!-- cream pen (right column, rows 1-2) -->
+              <rect x="262" y="82" width="56" height="116" rx="10" fill="#f6e6a8" stroke="#e2b94e" stroke-width="3" />
+              <path d="M272 100q8-4 14 2M290 128q7-5 14 0M272 160q8-4 13 2M292 182q6-4 12 1" fill="none" stroke="#e2c676" stroke-width="2.4" stroke-linecap="round" />
+              <!-- blue pen (bottom-left) -->
+              <rect x="22" y="262" width="56" height="56" rx="10" fill="#d3e6fb" stroke="#79abe4" stroke-width="3" />
+              <path d="M32 282q8-4 14 2M48 302q7-5 14 0" fill="none" stroke="#b2d0f0" stroke-width="2.4" stroke-linecap="round" />
+              <!-- rocks -->
+              <use href="#rock" x="142" y="22" width="56" height="56" />
+              <use href="#rock" x="22" y="142" width="56" height="56" />
+              <use href="#rock" x="202" y="202" width="56" height="56" />
+              <!-- ghost destination for the cream flock -->
+              <use class="ghost" href="#sheep" x="262" y="82" width="56" height="56" style="--wool:#fbf3e4;--wool-hi:#ffffff;--wool-line:#7e6038" />
+              <use class="ghost" href="#sheep" x="262" y="142" width="56" height="56" style="--wool:#fbf3e4;--wool-hi:#ffffff;--wool-line:#7e6038" />
+              <!-- slide trails -->
+              <line class="slide-line" x1="152" y1="110" x2="236" y2="110" stroke-dasharray="2 12" />
+              <line class="slide-line" x1="152" y1="170" x2="236" y2="170" stroke-dasharray="2 12" />
+              <!-- cream flock (swiped) -->
+              <use href="#sheep" x="82" y="82" width="56" height="56" style="--wool:#fbf3e4;--wool-hi:#ffffff;--wool-line:#7e6038" />
+              <use href="#sheep" x="82" y="142" width="56" height="56" style="--wool:#fbf3e4;--wool-hi:#ffffff;--wool-line:#7e6038" />
+              <!-- blue flock -->
+              <use href="#sheep" x="262" y="262" width="56" height="56" style="--wool:#a9d2f7;--wool-hi:#e8f4ff;--wool-line:#335e96" />
+              <!-- touch + swipe arrow -->
+              <circle class="tap" cx="110" cy="108" r="22" />
+              <path class="arrow" d="M150 132h52v-10l22 18-22 18v-10h-52z" />
+            </g>
+          </svg>
+          <span class="chip-float chip-b">Swipe once — the whole flock slides</span>
+          <span class="chip-float chip-a"><span class="stars" aria-hidden="true">★★★</span> Solved in par</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it plays -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">How it plays</p>
+          <h2 id="how-title">One rule, endless little “aha!” moments</h2>
+          <p>You learn it in seconds. Mastering it takes a lot longer — in the best possible way.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-art">
+              <svg class="mini" viewBox="0 0 240 120" role="img" aria-label="A finger touches one sheep">
+                <rect class="g-a" x="0" y="0" width="240" height="120" rx="14" />
+                <rect class="g-b" x="80" y="0" width="80" height="120" />
+                <use href="#sheep" x="88" y="26" width="64" height="64" style="--wool:#fbf3e4;--wool-hi:#ffffff;--wool-line:#7e6038" />
+                <circle cx="120" cy="58" r="30" fill="none" stroke="#fff" stroke-width="3" opacity="0.9" />
+                <circle cx="120" cy="58" r="40" fill="none" stroke="#fff" stroke-width="2" opacity="0.45" />
+              </svg>
+            </div>
+            <div class="step-body">
+              <h3>Swipe a sheep</h3>
+              <p>Pick any sheep and swipe it up, down, left or right.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-art">
+              <svg class="mini" viewBox="0 0 240 120" role="img" aria-label="Two sheep of the same flock slide together until a rock stops them">
+                <rect class="g-a" x="0" y="0" width="240" height="120" rx="14" />
+                <rect class="g-b" x="0" y="60" width="240" height="60" />
+                <use class="ghost" href="#sheep" x="6" y="4" width="52" height="52" style="--wool:#fbf3e4;--wool-hi:#ffffff;--wool-line:#7e6038" />
+                <use class="ghost" href="#sheep" x="6" y="64" width="52" height="52" style="--wool:#fbf3e4;--wool-hi:#ffffff;--wool-line:#7e6038" />
+                <line class="line" x1="64" y1="30" x2="118" y2="30" stroke-dasharray="2 10" />
+                <line class="line" x1="64" y1="90" x2="118" y2="90" stroke-dasharray="2 10" />
+                <use href="#sheep" x="124" y="4" width="52" height="52" style="--wool:#fbf3e4;--wool-hi:#ffffff;--wool-line:#7e6038" />
+                <use href="#sheep" x="124" y="64" width="52" height="52" style="--wool:#fbf3e4;--wool-hi:#ffffff;--wool-line:#7e6038" />
+                <use href="#rock" x="182" y="4" width="52" height="52" />
+                <use href="#rock" x="182" y="64" width="52" height="52" />
+              </svg>
+            </div>
+            <div class="step-body">
+              <h3>The whole flock slides</h3>
+              <p>Every sheep of that colour moves too — and keeps going until a rock, a fence or a neighbour stops it.</p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-art">
+              <svg class="mini" viewBox="0 0 240 120" role="img" aria-label="Sheep resting in their matching pen with a check mark">
+                <rect class="g-a" x="0" y="0" width="240" height="120" rx="14" />
+                <rect x="60" y="14" width="120" height="92" rx="14" fill="#f6e6a8" stroke="#e2b94e" stroke-width="3" />
+                <use href="#sheep" x="62" y="28" width="58" height="58" style="--wool:#fbf3e4;--wool-hi:#ffffff;--wool-line:#7e6038" />
+                <use href="#sheep" x="120" y="28" width="58" height="58" style="--wool:#fbf3e4;--wool-hi:#ffffff;--wool-line:#7e6038" />
+                <circle class="check" cx="196" cy="24" r="16" />
+                <path d="M188 24l6 6 10-11" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="step-body">
+              <h3>Bring every flock home</h3>
+              <p>Get each flock into the pen of its colour. Plan ahead — every move counts.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section tint" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">What’s inside</p>
+          <h2 id="features-title">A cosy puzzle with real depth</h2>
+          <p>New ideas arrive one at a time, then start working together. By the last chapter, you’ll be thinking several flocks ahead.</p>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2" /><rect x="14" y="3" width="7" height="7" rx="2" /><rect x="3" y="14" width="7" height="7" rx="2" /><rect x="14" y="14" width="7" height="7" rx="2" /></svg></div>
+            <h3>80 curated levels</h3>
+            <p>Eight chapters across spring, summer, autumn and winter — every level checked by our solver.</p>
+          </article>
+          <article class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10a8 8 0 0 1 16 0v10" /><path d="M8 20v-8M12 20v-9M16 20v-8" /></svg></div>
+            <h3>Gates &amp; switches</h3>
+            <p>Switch gates that turn sliding sheep, and pressure-plate gates that open while a sheep stands on the plate.</p>
+          </article>
+          <article class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 12h10M13 8l4 4-4 4" /><path d="M11 6L7 2M11 18l-4 4" opacity=".55" /><circle cx="4" cy="12" r="2" /></svg></div>
+            <h3>The black sheep</h3>
+            <p>A contrary neighbour that always runs the opposite way. Turn its stubbornness into your plan.</p>
+          </article>
+          <article class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z" /></svg></div>
+            <h3>Hints &amp; Step back</h3>
+            <p>Exact hints when you need a nudge, and a Step back if your flock gets tangled in a dead end.</p>
+          </article>
+          <article class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /><path d="M12 13v4M10 15h4" /></svg></div>
+            <h3>Daily Meadow</h3>
+            <p>A fresh puzzle every day, with a streak to keep and a small reward for coming back.</p>
+          </article>
+          <article class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9C6 9 4 10.4 4 12s2 3 4.5 3c3.5 0 3.5-6 7-6 2.5 0 4.5 1.4 4.5 3s-2 3-4.5 3c-3.5 0-3.5-6-7-6z" /></svg></div>
+            <h3>Endless Pastures</h3>
+            <p>Finished the campaign? 1,000 more puzzles that slowly ramp up the challenge.</p>
+          </article>
+          <article class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18" /><path d="M6 17c0-5 2.5-9 6-9s6 4 6 9" /><path d="M9.5 8.5C10 6 11 4.5 12 4.5s2 1.5 2.5 4" /></svg></div>
+            <h3>Sheep Wardrobe</h3>
+            <p>Earn stars, unlock charming hats, and dress your flock for the season.</p>
+          </article>
+          <article class="feature">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.8a15.5 15.5 0 0 1 4.3-2.6M9.4 5.2A15 15 0 0 1 22 8.8M5 12.5a10.5 10.5 0 0 1 3.4-2M12 9.5c2.7 0 5.2 1.1 7 3M8.6 16a5 5 0 0 1 6.8 0" /><path d="M12 20h.01" /><path d="M3 3l18 18" /></svg></div>
+            <h3>Plays offline</h3>
+            <p>No account, no sign-in. Puzzle on a plane, a train or deep in the countryside.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapters -->
+    <section class="section" id="chapters" aria-labelledby="chapters-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The journey</p>
+          <h2 id="chapters-title">Eight chapters, four seasons</h2>
+          <p>Each chapter brings one new idea and a change of season, twice around the year.</p>
+        </div>
+        <ol class="chapters">
+          <li class="chapter spring"><span class="season">Spring</span><span class="num">Chapter 1</span><h3>Meadow</h3><p>Learn the slide</p></li>
+          <li class="chapter summer"><span class="season">Summer</span><span class="num">Chapter 2</span><h3>Two Flocks</h3><p>Two colours, one field</p></li>
+          <li class="chapter autumn"><span class="season">Autumn</span><span class="num">Chapter 3</span><h3>Narrow Lane</h3><p>Tight corridors</p></li>
+          <li class="chapter winter"><span class="season">Winter</span><span class="num">Chapter 4</span><h3>Crossroads</h3><p>Switch gates</p></li>
+          <li class="chapter spring"><span class="season">Spring</span><span class="num">Chapter 5</span><h3>Black Sheep</h3><p>A contrary neighbour</p></li>
+          <li class="chapter summer"><span class="season">Summer</span><span class="num">Chapter 6</span><h3>Gatekeeper</h3><p>Pressure-plate gates</p></li>
+          <li class="chapter autumn"><span class="season">Autumn</span><span class="num">Chapter 7</span><h3>Locks &amp; Switches</h3><p>Plates meet switches</p></li>
+          <li class="chapter winter"><span class="season">Winter</span><span class="num">Chapter 8</span><h3>Winter Harvest</h3><p>Everything together</p></li>
+        </ol>
+        <div class="modes">
+          <div class="mode">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="3" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></svg></div>
+            <div>
+              <h3>Daily Meadow</h3>
+              <p>Opens after chapter 2. One new puzzle each day, tuned to the day of the week — gentle on Monday, trickier by Sunday.</p>
+            </div>
+          </div>
+          <div class="mode">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9C6 9 4 10.4 4 12s2 3 4.5 3c3.5 0 3.5-6 7-6 2.5 0 4.5 1.4 4.5 3s-2 3-4.5 3c-3.5 0-3.5-6-7-6z" /></svg></div>
+            <div>
+              <h3>Endless Pastures</h3>
+              <p>Opens after the campaign. A thousand extra puzzles with every mechanic in play.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fair play -->
+    <section class="section tint" id="fair" aria-labelledby="fair-title">
+      <div class="wrap fair">
+        <div>
+          <div class="section-head" style="margin-bottom: 28px;">
+            <p class="kicker">Fair play</p>
+            <h2 id="fair-title">Made to be enjoyed, not to be ground through</h2>
+          </div>
+          <ul class="promise-list">
+            <li><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></span><div><b>No timers, no energy, no lives</b><span>Take as long as you like on every puzzle.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></span><div><b>No luck involved</b><span>The rules are deterministic, and every level is proven solvable before it ships.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></span><div><b>Restart is always free</b><span>Try again as often as you want — every level can be finished without paying.</span></div></li>
+            <li><span class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg></span><div><b>No subscriptions</b><span>Optional upgrades are one-time purchases, restored automatically with your Google account.</span></div></li>
+          </ul>
+        </div>
+        <aside class="free-card" aria-labelledby="free-title">
+          <h3 id="free-title">Free to play — here’s what that means</h3>
+          <p>Flock Haven is free and shows ads. Videos for extra hints or moves are always your choice. If you’d like to support us, one-time upgrades are available:</p>
+          <ul class="tiers">
+            <li><b>No Ads</b><span>No banners or pop-up ads, plus bonus hints</span></li>
+            <li><b>Flock Haven VIP</b><span>No ads, a big hint pack, a free rescue per level</span></li>
+            <li><b>Flock Haven VIP+</b><span>Unlimited hints &amp; rescues, every hat, golden extras</span></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="section" aria-labelledby="langs-title" style="padding-bottom: 40px;">
+      <div class="wrap">
+        <div class="section-head center" style="margin-bottom: 28px;">
+          <p class="kicker">Languages</p>
+          <h2 id="langs-title">Speaks your language</h2>
+        </div>
+        <ul class="langs">
+          <li lang="en">English</li>
+          <li lang="de">Deutsch</li>
+          <li lang="fr">Français</li>
+          <li lang="es">Español</li>
+          <li lang="pt-BR">Português (Brasil)</li>
+          <li lang="ja">日本語</li>
+          <li lang="ko">한국어</li>
+          <li lang="ru">Русский</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title" style="padding-top: 48px;">
+      <div class="wrap">
+        <div class="section-head center">
+          <p class="kicker">FAQ</p>
+          <h2 id="faq-title">Questions, answered</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is Flock Haven free?</summary>
+            <p>Yes. The game is free to download and play, and it shows ads. Optional one-time purchases remove ads and add hints. There are no subscriptions, and every level can be finished without paying.</p>
+          </details>
+          <details>
+            <summary>Do I need an internet connection?</summary>
+            <p>No. All puzzles, including Daily Meadow and Endless Pastures, play offline. A connection is only used for ads, optional videos and purchases.</p>
+          </details>
+          <details>
+            <summary>Which devices are supported?</summary>
+            <p>Android phones running Android 8.0 or newer. The game is designed for portrait play with one hand.</p>
+          </details>
+          <details>
+            <summary>I got a new phone — how do I restore my purchases?</summary>
+            <p>Sign in with the same Google account and open the game. Purchases are restored automatically by Google Play; opening the Shop checks again. Puzzle progress is stored on your device.</p>
+          </details>
+          <details>
+            <summary>What data does the game collect?</summary>
+            <p>There’s no account and no sign-in. We use Google services for ads, analytics and purchases; in the EEA and UK you choose what to allow in Settings → Privacy options. Details are in our <a href="privacy">Privacy Policy</a>.</p>
+          </details>
+          <details>
+            <summary>I’m stuck on a level. Any tips?</summary>
+            <p>Try moving a different flock first — often one flock has to make room for another. If you’re still stuck, a hint shows the next best move, and Step back undoes a dead end.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="section" id="support" aria-labelledby="support-title" style="padding-top: 24px;">
+      <div class="wrap">
+        <div class="band">
+          <div>
+            <h2 id="support-title">Need a hand?</h2>
+            <p>Questions, bug reports or ideas — write to us and a real person will reply.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-light" href="mailto:support@ashlab.si?subject=Flock%20Haven">support@ashlab.si</a>
+            <a class="btn btn-outline" href="privacy">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><div class="footer-row">
+      <span class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="mk-bg" width="32" height="32" rx="9" />
+          <rect class="mk-trail" x="6" y="13.5" width="15" height="5" rx="2.5" />
+          <rect class="mk-tile" x="20" y="13.5" width="6" height="5" rx="2" />
+        </svg>
+        <span>© 2026 ASHLAB d.o.o. · Flock Haven: Sheep Puzzle</span>
+      </span>
+      <ul class="footer-links">
+        <li><a href="../">ashlab</a></li>
+        <li><a href="privacy">Privacy Policy</a></li>
+        <li><a href="mailto:support@ashlab.si">support@ashlab.si</a></li>
+      </ul>
+    </div>
+      <address class="legal" aria-label="Company details">
+        <div><strong>ASHLAB d.o.o.</strong><span>Ob dolenjski železnici 94C, 1000 Ljubljana</span><span><a href="mailto:support@ashlab.si">support@ashlab.si</a></span></div>
+        <div><span>Company reg. no. (matična številka): 8055696000</span><span>Tax no. (davčna številka): 51002108</span><span>Not liable for VAT (ni zavezanec za DDV)</span></div>
+      </address>
+    </div>
+  </footer>
+</body>
+</html>
