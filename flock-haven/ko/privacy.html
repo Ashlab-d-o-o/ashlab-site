@@ -154,7 +154,7 @@
     <li><strong>광고 제공자:</strong> Google AdMob(Google Ireland Limited, Google LLC). Google은 자체 광고 처리에 대해 독립적인 개인정보처리자로
       행동해요.</li>
     <li><strong>콘텐츠 필터:</strong> 콘텐츠 등급이 최대 <strong>PG</strong>인 광고를 요청해요.</li>
-    <li><strong>사용되는 데이터:</strong> AdMob은 기기의 광고 식별자, 기기에 설치된 저희 앱에 한정된 기타 식별자, IP 주소(대략적인 위치 파악과 부정 행위
+    <li><strong>사용되는 데이터:</strong> AdMob은 기기의 광고 식별자, 기기에 설치된 저희 앱에 한정된 기타 식별자, 경우에 따라 기기에 로그인된 계정과 관련된 기타 식별자, IP 주소(대략적인 위치 파악과 부정 행위
       방지용), 기기 및 앱 정보, 광고 상호작용(예: 광고가 표시되었거나 보상을 받았다는 사실), 비정상 종료 로그, 진단 또는 성능 데이터(앱 시작 시간,
       멈춤 빈도, 전력 사용량 등)를 처리할 수 있어요. 광고 식별자는 Android에서는 <strong>광고 ID</strong>(AAID), iPhone에서는 <strong>Identifier
       for Advertisers</strong>(IDFA)예요.</li>
@@ -162,8 +162,7 @@
       Transparency 확인 창이며, 그 전에 Google의 짧은 안내가 나올 수 있어요). 허용하지 않으면 AdMob은 IDFA를 받지 않고, 광고는 그대로 표시돼요. 응답은
       <strong>iOS 설정 → 개인정보 보호 및 보안 → 추적</strong>에서 언제든지 바꿀 수 있어요. 이용자를 식별하지 않고 광고를 통한 설치를 측정하기 위해
       AdMob은 Apple의 <strong>SKAdNetwork</strong>를 사용해요.</li>
-    <li><strong>Android 개인정보 보호 샌드박스:</strong> 이를 지원하는 Android 버전에서는 Google이 주제(Topics), 기여 분석 보고(Attribution
-      Reporting) 등 개인정보 보호 샌드박스 기능을 사용할 수도 있어요. 이 기능은 Android 개인정보 보호 설정이나 광고 설정에서 관리할 수 있어요.</li>
+    <li><strong>Android 개인정보 보호 샌드박스:</strong> Google 소프트웨어는 주제(Topics), 기여 분석 보고(Attribution Reporting) 등 개인정보 보호 샌드박스 기능의 권한을 앱에 추가해요. Google은 이 기능을 종료한다고 발표했어요. 사용 중인 Android 버전에 아직 이 기능이 있다면 Android 개인정보 보호 설정이나 광고 설정에서 관리할 수 있어요.</li>
     <li><strong>EEA, 스위스, 영국에서의 동의(UMP 및 Consent Mode v2):</strong> 광고를 요청하기 전에 EEA, 스위스, 영국 및 동의가 필요한 기타 지역의
       플레이어에게는 Google User Messaging Platform(UMP) 동의 화면이 표시돼요. 맞춤 광고에 동의하지 않으면 맞춤이 아닌 광고만 요청돼요. 선택은
       <strong>설정 → 개인정보 설정</strong>에서 언제든지 바꾸거나 철회할 수 있어요.</li>
@@ -282,7 +281,7 @@
     <li>기기의 저장 데이터는 진행을 초기화하거나, 앱 데이터를 지우거나, 앱을 제거 또는 삭제할 때까지 기기에 남아 있어요. iPhone에서 기기 백업에 있는
       사본은 그 백업을 보관하는 동안 남아 있어요.</li>
     <li>Firebase Analytics 이벤트 및 사용자 데이터는 14개월 동안 보관되며(Google Analytics에서의 저희 보관 설정), 이후 삭제되거나 집계돼요.</li>
-    <li>Firebase 설치 ID는 앱이 설치되어 있는 동안 유효해요. 사용되지 않는 식별자는 Google이 자체 정책에 따라 삭제해요.</li>
+    <li>Google은 저희가 삭제를 요청할 때까지 Firebase 설치 ID를 보관해요. 요청 후에는 180일 이내에 Google의 운영 시스템과 백업에서 삭제돼요.</li>
     <li>지원 이메일은 제6조에서 설명한 대로 보관돼요.</li>
     <li>Google AdMob과 Google Play는 Google 개인정보처리방침에 설명된 대로 데이터를 보관하고, Apple은 Apple 개인정보 처리방침에 설명된 대로 App
       Store 구매 데이터를 보관해요.</li>
@@ -329,12 +328,12 @@
     <a href="mailto:support@ashlab.si">support@ashlab.si</a>로 이메일을 보내거나 <a href="#controller">개인정보처리자</a> 항목의 주소로 우편을 보낼
     수도 있어요. 요청은 무료예요. 1개월 안에 답변해요. 복잡한 요청의 경우 이 기간을 최대 2개월 더 연장할 수 있으며, 그런 경우 알려 드려요. 분석 및
     광고 데이터는 이름이 아니라 기기 식별자에 연결되어 있어서, 보통 이메일만으로는 "이용자의" 데이터를 찾을 수 없어요(GDPR 제11조). 이 데이터에 대한
-    조치를 원한다면 데이터를 찾는 데 필요한 정보를 요청할 수 있어요. 위의 기기 설정을 사용하면 언제든지 직접 삭제할 수 있어요.
+    조치를 원한다면 데이터를 찾는 데 필요한 정보를 요청할 수 있어요. 위의 기기 설정을 사용하면 더 이상 수집되지 않고 기기에 저장된 데이터가 삭제돼요. Google이 이미 받은 데이터는 8절의 기간이 지나면 삭제되고, 이용자가 요청하고 저희가 데이터를 찾을 수 있으면 더 일찍 삭제돼요.
   </p>
   <p>
     EEA에 있다면 거주 지역의 개인정보 보호 감독기관이나 슬로베니아에 있는 저희의 주 감독기관인 <strong>슬로베니아 공화국 정보위원회(Informacijski
     pooblaščenec)</strong>(Dunajska cesta 22, 1000 Ljubljana, Slovenia — <a href="https://www.ip-rs.si">https://www.ip-rs.si</a>)에 민원을 제기할
-    권리도 있어요. 영국에서는 Information Commissioner's Office(<a href="https://ico.org.uk">ico.org.uk</a>)에 민원을 제기할 수 있어요.
+    권리도 있어요. 영국에서는 개인정보 보호 관련 민원을 이메일로 저희에게 보낼 수 있어요. 30일 이내에 접수를 확인하고 결과를 부당한 지체 없이 알려 드려요. Information Commission(<a href="https://ico.org.uk">ico.org.uk</a>)에도 민원을 제기할 수 있어요.
     스위스에서는 연방 정보보호 및 정보공개 위원(<a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>)에 문의할 수 있어요.
   </p>
 

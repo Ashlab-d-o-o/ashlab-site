@@ -162,8 +162,7 @@
       amaçlı işlemesi için bağımsız bir veri sorumlusu olarak hareket eder.</li>
     <li><strong>İçerik filtresi:</strong> en fazla <strong>PG</strong> içerik derecesine sahip reklamlar talep
       ediyoruz.</li>
-    <li><strong>Kullanılan veriler:</strong> AdMob; cihazının reklam tanımlayıcısını, cihazındaki uygulamamızla veya
-      uygulamalarımızla sınırlı diğer tanımlayıcıları, IP adresini (yaklaşık konum ve dolandırıcılığı önleme için),
+    <li><strong>Kullanılan veriler:</strong> AdMob; cihazının reklam tanımlayıcısını, cihazındaki uygulamamızla veya uygulamalarımızla sınırlı diğer tanımlayıcıları, bazı durumlarda cihazda oturum açılmış hesaplarla ilgili diğer tanımlayıcıları, IP adresini (yaklaşık konum ve dolandırıcılığı önleme için),
       cihaz ve uygulama bilgilerini, reklam etkileşimlerini (örneğin bir reklamın gösterildiği veya bir ödülün
       kazanıldığı), kilitlenme günlüklerini ve tanılama veya performans verilerini (uygulama başlatma süresi, donma oranı
       ve enerji kullanımı gibi) işleyebilir. Reklam tanımlayıcısı Android'de <strong>Reklam Kimliği</strong> (AAID),
@@ -173,9 +172,7 @@
       vermezsen AdMob IDFA'yı almaz ve reklamlar yine de gösterilir. Yanıtını istediğin zaman <strong>iOS Ayarlar →
       Gizlilik ve Güvenlik → İzleme</strong> bölümünden değiştirebilirsin. Reklamlardan gelen yüklemeleri seni
       tanımlamadan ölçmek için AdMob, Apple'ın <strong>SKAdNetwork</strong> özelliğini kullanır.</li>
-    <li><strong>Android Privacy Sandbox:</strong> bunu destekleyen Android sürümlerinde Google, Topics ve Attribution
-      Reporting gibi Privacy Sandbox özelliklerini de kullanabilir. Bunları Android gizlilik veya reklam ayarlarından
-      yönetebilirsin.</li>
+    <li><strong>Android Privacy Sandbox:</strong> Google'ın yazılımı, Topics ve Attribution Reporting gibi Privacy Sandbox özelliklerinin izinlerini uygulamaya ekler. Google bu özellikleri kullanımdan kaldıracağını duyurdu. Android sürümünde hâlâ varsa bunları Android gizlilik veya reklam ayarlarından yönetebilirsin.</li>
     <li><strong>AEA, İsviçre ve Birleşik Krallık'ta onay (UMP ve Consent Mode v2):</strong> herhangi bir reklam talep
       edilmeden önce AEA, İsviçre, Birleşik Krallık ve zorunlu olduğu diğer bölgelerdeki oyuncular Google User Messaging
       Platform (UMP) onay penceresini görür. Kişiselleştirilmiş reklamlara onay vermezsen yalnızca kişiselleştirilmemiş
@@ -325,8 +322,7 @@
       silene kadar cihazında kalır. iPhone'da cihaz yedeklerindeki kopyalar, o yedekleri sakladığın sürece kalır.</li>
     <li>Firebase Analytics olay ve kullanıcı verileri 14 ay saklanır (Google Analytics'teki saklama ayarımız), ardından
       silinir veya toplulaştırılır.</li>
-    <li>Firebase Kurulum Kimlikleri uygulama yüklü kaldığı sürece geçerlidir. Google kullanılmayan tanımlayıcıları kendi
-      politikalarına göre siler.</li>
+    <li>Google, biz silinmesini isteyene kadar Firebase Kurulum Kimliğini saklar. İstekten sonra kimlik, Google'ın etkin sistemlerinden ve yedeklerinden 180 gün içinde silinir.</li>
     <li>Destek e-postaları 6. bölümde açıklandığı şekilde saklanır.</li>
     <li>Google AdMob ve Google Play verileri Google Gizlilik Politikası'nda açıklandığı şekilde, Apple ise App Store
       satın alma verilerini Apple'ın gizlilik politikasında açıklandığı şekilde saklar.</li>
@@ -385,13 +381,12 @@
     yanıt veririz. Karmaşık taleplerde bu süre en fazla iki ay daha uzayabilir; bu durumda sana haber veririz. Analitik
     ve reklam verileri adına değil, cihaz tanımlayıcılarına bağlıdır; bu nedenle genellikle yalnızca bir e-postadan
     yola çıkarak „senin” verilerini bulamayız (GDPR Md. 11). Bu veriler üzerinde işlem yapmamızı istiyorsan, onları
-    bulmamızı sağlayacak bilgiler isteyebiliriz. Bunları yukarıdaki cihaz ayarlarıyla her zaman kendin de silebilirsin.
+    bulmamızı sağlayacak bilgiler isteyebiliriz. Yukarıdaki cihaz ayarları yeni veri toplanmasını durdurur ve cihazında saklananları siler. Google'ın zaten aldığı veriler 8. bölümdeki süreler dolunca, bizden istersen ve verileri bulabilirsek daha erken silinir.
   </p>
   <p>
     AEA'daysan, yerel veri koruma otoritene veya Slovenya'daki baş denetim otoritemize de şikâyette bulunma hakkın
     vardır: <strong>Slovenya Cumhuriyeti Bilgi Komiserliği (Informacijski pooblaščenec)</strong>, Dunajska cesta 22, 1000
-    Ljubljana, Slovenya — <a href="https://www.ip-rs.si">https://www.ip-rs.si</a>. Birleşik Krallık'ta Information
-    Commissioner's Office'e (<a href="https://ico.org.uk">ico.org.uk</a>) şikâyette bulunabilirsin. İsviçre'de Federal
+    Ljubljana, Slovenya — <a href="https://www.ip-rs.si">https://www.ip-rs.si</a>. Birleşik Krallık'ta veri korumayla ilgili şikâyetini bize e-postayla gönderebilirsin: aldığımızı 30 gün içinde onaylar, sonucu gereksiz gecikme olmadan bildiririz. Information Commission'a (<a href="https://ico.org.uk">ico.org.uk</a>) da şikâyette bulunabilirsin. İsviçre'de Federal
     Veri Koruma ve Bilgi Komiserliği'ne (<a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>) başvurabilirsin.
   </p>
 

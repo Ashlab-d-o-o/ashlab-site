@@ -148,15 +148,13 @@
   <ul>
     <li><strong>広告の提供元：</strong>Google AdMob（Google Ireland Limited、Google LLC）。Google は自らの広告処理について、独立した管理者として行動します。</li>
     <li><strong>コンテンツフィルター：</strong>コンテンツのレーティングが <strong>PG</strong> までの広告をリクエストしています。</li>
-    <li><strong>使われるデータ：</strong>AdMob は、端末の広告識別子、端末上の当社のアプリに限定されたその他の識別子、IP
-      アドレス（おおよその位置の特定と不正防止のため）、端末とアプリの情報、広告とのやり取り（広告が表示された、報酬を獲得したなど）、クラッシュログ、診断データやパフォーマンスデータ（アプリの起動時間、フリーズの頻度、電力消費など）を処理することがあります。広告識別子は、Android
+    <li><strong>使われるデータ：</strong>AdMob は、端末の広告識別子、端末上の当社のアプリに限定されたその他の識別子、場合によっては端末でログインしているアカウントに関連するその他の識別子、IP アドレス（おおよその位置の特定と不正防止のため）、端末とアプリの情報、広告とのやり取り（広告が表示された、報酬を獲得したなど）、クラッシュログ、診断データやパフォーマンスデータ（アプリの起動時間、フリーズの頻度、電力消費など）を処理することがあります。広告識別子は、Android
       では<strong>広告 ID</strong>（AAID）、iPhone では<strong>Identifier for Advertisers</strong>（IDFA）です。</li>
     <li><strong>iPhone：App Tracking Transparency。</strong>IDFA は、iOS に尋ねられたときにトラッキングを許可した場合にのみ、アプリで利用できます（App Tracking Transparency
       の確認画面。その前に Google から短い説明が表示されることがあります）。許可しない場合、AdMob は IDFA を受け取らず、広告はそのまま表示されます。回答は <strong>iOS の設定 →
       プライバシーとセキュリティ → トラッキング</strong>でいつでも変更できます。あなたを特定せずに広告経由のインストールを計測するため、AdMob は Apple の
       <strong>SKAdNetwork</strong> を使います。</li>
-    <li><strong>Android のプライバシー サンドボックス：</strong>対応する Android バージョンでは、Google がトピックや Attribution Reporting などのプライバシー
-      サンドボックスの機能を使うこともあります。これらは Android のプライバシー設定または広告設定で管理できます。</li>
+    <li><strong>Android のプライバシー サンドボックス：</strong>Google のソフトウェアは、トピックや Attribution Reporting などのプライバシー サンドボックス機能の権限をアプリに追加します。Google はこれらの機能の提供終了を発表しています。お使いの Android バージョンにまだある場合は、Android のプライバシー設定または広告設定で管理できます。</li>
     <li><strong>EEA、スイス、英国での同意（UMP と Consent Mode v2）：</strong>広告をリクエストする前に、EEA、スイス、英国、およびその他の必要な地域のプレイヤーには、Google
       User Messaging Platform（UMP）の同意画面が表示されます。パーソナライズド広告に同意しない場合は、パーソナライズされていない広告のみがリクエストされます。選択は <strong>設定
       → プライバシー設定</strong>でいつでも変更または撤回できます。</li>
@@ -261,7 +259,7 @@
   <ul>
     <li>端末上のセーブデータは、進行状況のリセット、アプリのデータの削除、またはアプリのアンインストールや削除を行うまで端末に残ります。iPhone では、端末のバックアップ内のコピーは、そのバックアップを保管している間残ります。</li>
     <li>Firebase Analytics のイベントデータとユーザーデータは14か月間保存され（Google Analytics での当社の保持設定）、その後削除または集計されます。</li>
-    <li>Firebase インストール ID は、アプリがインストールされている間有効です。使われなくなった識別子は、Google が自社のポリシーに従って削除します。</li>
+    <li>Firebase インストール ID は、当社が Google に削除を依頼するまで Google に保存されます。依頼後は、180日以内に Google の稼働システムとバックアップから削除されます。</li>
     <li>サポートメールは第6条のとおり保存されます。</li>
     <li>Google AdMob と Google Play は Google のプライバシー ポリシーに記載のとおりデータを保存し、Apple は App Store の購入データを Apple のプライバシーポリシーに記載のとおり保存します。</li>
   </ul>
@@ -301,12 +299,11 @@
   </ul>
   <p>
     <a href="mailto:support@ashlab.si">support@ashlab.si</a> へのメール、または<a href="#controller">データ管理者</a>に記載の住所への郵送でもご依頼いただけます。ご依頼は無料です。1か月以内にお返事します。複雑なご依頼の場合、この期間をさらに最大2か月延長することがあり、その場合はお知らせします。分析データと広告データは、あなたの名前ではなく端末識別子に紐づいているため、通常はメールアドレスだけで「あなたの」データを見つけることはできません（GDPR
-    第11条）。これらのデータについて対応をご希望の場合は、データを特定するための情報をお伺いすることがあります。上記の端末の設定を使えば、いつでもご自身で削除できます。
+    第11条）。これらのデータについて対応をご希望の場合は、データを特定するための情報をお伺いすることがあります。上記の端末の設定を使うと、それ以降の収集が止まり、端末に保存されているデータが削除されます。Google がすでに受け取ったデータは、第8条の期間が過ぎると削除されます。ご依頼があり、当社がデータを特定できる場合は、それより早く削除されます。
   </p>
   <p>
     EEA にお住まいの場合は、お住まいの地域のデータ保護機関、または当社の主監督機関であるスロベニアの<strong>スロベニア共和国情報コミッショナー（Informacijski
-    pooblaščenec）</strong>（Dunajska cesta 22, 1000 Ljubljana, Slovenia — <a href="https://www.ip-rs.si">https://www.ip-rs.si</a>）に苦情を申し立てる権利もあります。英国では
-    Information Commissioner's Office（<a href="https://ico.org.uk">ico.org.uk</a>）に苦情を申し立てることができます。スイスでは連邦データ保護・情報コミッショナー（<a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>）に連絡できます。
+    pooblaščenec）</strong>（Dunajska cesta 22, 1000 Ljubljana, Slovenia — <a href="https://www.ip-rs.si">https://www.ip-rs.si</a>）に苦情を申し立てる権利もあります。英国では、データ保護に関する苦情をメールで当社に送ることができます。30日以内に受領を確認し、結果を不当に遅れることなくお知らせします。Information Commission（<a href="https://ico.org.uk">ico.org.uk</a>）に苦情を申し立てることもできます。スイスでは連邦データ保護・情報コミッショナー（<a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>）に連絡できます。
   </p>
 
   <h2 id="us">12. 米国居住者の方へのお知らせ</h2>

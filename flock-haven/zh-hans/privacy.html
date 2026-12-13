@@ -147,14 +147,12 @@
   <ul>
     <li><strong>广告提供方：</strong>Google AdMob（Google Ireland Limited；Google LLC）。Google 作为独立的数据控制者进行其自身的广告处理。</li>
     <li><strong>内容过滤：</strong>我们请求的广告内容分级最高为 <strong>PG</strong>。</li>
-    <li><strong>使用的数据：</strong>AdMob 可能会处理你设备的广告标识符、仅限于你设备上我们的应用的其他标识符、你的 IP
-      地址（用于大致位置和防止欺诈）、设备和应用信息、广告互动（例如广告已展示或已获得奖励）、崩溃日志，以及诊断或性能数据（例如应用启动时间、卡顿率和能耗）。广告标识符在
+    <li><strong>使用的数据：</strong>AdMob 可能会处理你设备的广告标识符、仅限于你设备上我们的应用的其他标识符、某些情况下与设备上已登录账号相关的其他标识符、你的 IP 地址（用于大致位置和防止欺诈）、设备和应用信息、广告互动（例如广告已展示或已获得奖励）、崩溃日志，以及诊断或性能数据（例如应用启动时间、卡顿率和能耗）。广告标识符在
       Android 上是<strong>广告 ID</strong>（AAID），在 iPhone 上是<strong>广告标识符</strong>（IDFA，Identifier for Advertisers）。</li>
     <li><strong>iPhone：App Tracking Transparency。</strong>只有在 iOS 询问时你允许跟踪，应用才能使用 IDFA（即 App Tracking Transparency
       提示，之前可能会先显示 Google 的简短说明）。如果你不允许，AdMob 不会收到 IDFA，广告仍会照常展示。你可以随时在<strong>iOS 设置 → 隐私与安全性 → 跟踪</strong>中更改你的选择。为了在不识别你身份的情况下衡量来自广告的安装，AdMob
       使用 Apple 的 <strong>SKAdNetwork</strong>。</li>
-    <li><strong>Android 隐私沙盒：</strong>在支持该功能的 Android 版本上，Google 还可能使用主题（Topics）和归因报告（Attribution Reporting）等隐私沙盒功能。你可以在
-      Android 隐私或广告设置中管理这些功能。</li>
+    <li><strong>Android 隐私沙盒：</strong>Google 的软件会为应用添加主题（Topics）和归因报告（Attribution Reporting）等隐私沙盒功能的权限。Google 已宣布将停用这些功能。如果你的 Android 版本仍有这些功能，你可以在 Android 隐私或广告设置中进行管理。</li>
     <li><strong>欧洲经济区、瑞士和英国的同意（UMP 与 Consent Mode v2）：</strong>在请求任何广告之前，欧洲经济区、瑞士、英国及其他有此要求的地区的玩家会看到 Google
       User Messaging Platform（UMP）同意对话框。如果你不同意个性化广告，则只会请求非个性化广告。你可以随时在<strong>设置 → 隐私选项</strong>中更改或撤回你的选择。</li>
   </ul>
@@ -253,7 +251,7 @@
   <ul>
     <li>本地存档数据会保留在你的设备上，直到你重置进度、清除应用数据或卸载或删除应用。在 iPhone 上，设备备份中的副本会在你保留这些备份期间一直存在。</li>
     <li>Firebase Analytics 事件和用户数据保留 14 个月（我们在 Google Analytics 中的保留设置），之后会被删除或汇总。</li>
-    <li>Firebase 安装 ID 在应用安装期间一直有效。Google 会根据其自身政策删除不再使用的标识符。</li>
+    <li>Google 会一直保留 Firebase 安装 ID，直到我们请求 Google 将其删除。请求之后，该 ID 会在 180 天内从 Google 的运行系统和备份系统中移除。</li>
     <li>支持邮件按第 6 条所述保留。</li>
     <li>Google AdMob 和 Google Play 按 Google 隐私权政策所述保留数据，Apple 按 Apple 隐私政策所述保留 App Store 购买数据。</li>
   </ul>
@@ -289,11 +287,11 @@
   </ul>
   <p>
     你也可以发邮件至 <a href="mailto:support@ashlab.si">support@ashlab.si</a>，或写信至<a href="#controller">数据控制者</a>部分中的邮寄地址。请求是免费的。我们会在一个月内回复。对于复杂的请求，该期限最多可再延长两个月，届时我们会通知你。分析和广告数据与设备标识符而非你的姓名相关联，因此我们通常无法仅凭一封电子邮件找到“你的”数据（GDPR
-    第 11 条）。如果你希望我们处理这些数据，我们可能会请你提供能帮助我们找到这些数据的信息。你也始终可以通过上述设备设置自行删除这些数据。
+    第 11 条）。如果你希望我们处理这些数据，我们可能会请你提供能帮助我们找到这些数据的信息。上述设备设置会停止进一步收集，并删除存储在你设备上的数据。Google 已经收到的数据会在第 8 节所述期限后删除；如果你向我们提出请求且我们能够找到这些数据，则会更早删除。
   </p>
   <p>
     如果你在欧洲经济区，你还有权向当地数据保护机构或我们在斯洛文尼亚的牵头监管机构投诉：<strong>斯洛文尼亚共和国信息专员（Informacijski pooblaščenec）</strong>，Dunajska
-    cesta 22, 1000 Ljubljana，斯洛文尼亚 — <a href="https://www.ip-rs.si">https://www.ip-rs.si</a>。在英国，你可以向 Information Commissioner's Office（<a href="https://ico.org.uk">ico.org.uk</a>）投诉。在瑞士，你可以联系联邦数据保护和信息专员（<a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>）。
+    cesta 22, 1000 Ljubljana，斯洛文尼亚 — <a href="https://www.ip-rs.si">https://www.ip-rs.si</a>。在英国，你可以通过电子邮件向我们提出数据保护投诉：我们会在 30 天内确认收到，并及时告知你处理结果。你也可以向 Information Commission（<a href="https://ico.org.uk">ico.org.uk</a>）投诉。在瑞士，你可以联系联邦数据保护和信息专员（<a href="https://www.edoeb.admin.ch">edoeb.admin.ch</a>）。
   </p>
 
   <h2 id="us">12. 美国居民须知</h2>
