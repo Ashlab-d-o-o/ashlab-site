@@ -198,13 +198,11 @@
       type (to separate our own test devices from players).</li>
     <li><strong>Consent Mode v2:</strong> All four Google Consent Mode v2 signals (<code>ad_storage</code>,
       <code>analytics_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) start as
-      <code>DENIED</code> when the app launches (blocking advertising and analytics storage and identifiers; Firebase may
-      still send basic cookieless pings where applicable) and are then updated from your UMP choices.</li>
+      <code>DENIED</code> when the app launches (blocking advertising and analytics storage and identifiers) and are then updated from your UMP choices. Firebase Analytics as a whole stays off until analytics is allowed, and is switched off again if you withdraw your consent.</li>
     <li><strong>Remote Config</strong> lets us change game settings without an app update, for example ad frequency,
-      the move buffer on levels, or switching daily reminders off. At app launch, it sends the FID together with app and
+      the move buffer on levels, or switching daily reminders off. Only when analytics is allowed, it sends the FID together with app and
       device information (such as country, language, time zone, operating system version and app identifiers) — and, when
-      linked with Analytics, your app's analytics user properties and first-open timestamp — to fetch these settings. It
-      is not used to profile you.</li>
+      linked with Analytics, your app's analytics user properties and first-open timestamp — to fetch these settings. Otherwise the game uses its built-in settings. Remote Config is not used to profile you.</li>
   </ul>
 
   <h2 id="purchases">4. In-App Purchases (Google Play Billing, App Store)</h2>
@@ -280,15 +278,13 @@
   <ul>
     <li><strong>Consent (Art. 6(1)(a) GDPR and applicable ePrivacy rules, including Art. 225 of the Slovenian Electronic
       Communications Act — ZEKom-2):</strong> storing or accessing non-essential device identifiers for advertising
-      storage, measurement and personalisation through Google AdMob, and gameplay analytics through Firebase Analytics, as
-      chosen in the UMP dialog. You can withdraw consent at any time in <strong>Settings → Privacy options</strong>.
+      storage, measurement and personalisation through Google AdMob, gameplay analytics through Firebase Analytics, and game settings through Firebase Remote Config, as chosen in the UMP dialog. You can withdraw consent at any time in <strong>Settings → Privacy options</strong>.
       Withdrawal does not affect processing that took place before it. Showing notifications is based on your permission
       and settings. On iPhone, use of the IDFA also requires your permission in the App Tracking Transparency prompt.</li>
     <li><strong>Performance of a contract (Art. 6(1)(b) GDPR):</strong> processing Google Play purchase tokens and App
       Store transaction information and entitlements to grant and restore your purchases, and answering support
       requests about them.</li>
-    <li><strong>Legitimate interests (Art. 6(1)(f) GDPR):</strong> delivering game configuration through Firebase Remote
-      Config, security, diagnostics and fraud prevention, answering other support e-mails, establishing, exercising or
+    <li><strong>Legitimate interests (Art. 6(1)(f) GDPR):</strong> security, diagnostics and fraud prevention, answering other support e-mails, establishing, exercising or
       defending legal claims, and running our website. Our interest is to provide a stable, secure and fair game and to
       reply to you. You can object to this processing at any time (see <a href="#rights">Your rights</a>).</li>
     <li><strong>Legal obligation (Art. 6(1)(c) GDPR):</strong> retaining or disclosing records where required by

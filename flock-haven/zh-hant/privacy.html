@@ -171,9 +171,9 @@
       Android 上的安裝來源（Google Play Install Referrer）。根據 Google 的說法，Google Analytics 不會記錄或儲存 IP 位址。</li>
     <li><strong>使用者屬性：</strong>達到的最高章節、購買等級（免費、去廣告、VIP 或 VIP+）和建置類型（用於區分我們的測試裝置和玩家）。</li>
     <li><strong>Consent Mode v2：</strong>Google Consent Mode v2 的全部四個信號（<code>ad_storage</code>、<code>analytics_storage</code>、<code>ad_user_data</code>、<code>ad_personalization</code>）在應用程式啟動時都從
-      <code>DENIED</code> 開始（封鎖用於廣告和分析的儲存空間和識別碼；在適用情況下，Firebase 仍可能傳送不含 Cookie 的基本 ping），之後依你在 UMP 中的選擇更新。</li>
-    <li><strong>Remote Config</strong> 讓我們不必更新應用程式即可變更遊戲設定，例如廣告頻率、關卡的步數餘裕，或關閉每日提醒。應用程式啟動時，它會傳送 FID 以及應用程式和裝置資訊（例如國家、語言、時區、作業系統版本和應用程式識別碼）——如果與
-      Analytics 連結，還會傳送你應用程式的分析使用者屬性和首次開啟時間——以取得這些設定。它不會被用來對你進行剖析。</li>
+      <code>DENIED</code> 開始（封鎖用於廣告和分析的儲存空間和識別碼），之後依你在 UMP 中的選擇更新。在分析獲得允許之前，Firebase Analytics 整體保持關閉；如果你撤回同意，它會再次關閉。</li>
+    <li><strong>Remote Config</strong> 讓我們不必更新應用程式即可變更遊戲設定，例如廣告頻率、關卡的步數餘裕，或關閉每日提醒。只有在分析獲得允許時，它才會傳送 FID 以及應用程式和裝置資訊（例如國家、語言、時區、作業系統版本和應用程式識別碼）——如果與
+      Analytics 連結，還會傳送你應用程式的分析使用者屬性和首次開啟時間——以取得這些設定。否則，遊戲使用內建設定。Remote Config 不會被用來對你進行剖析。</li>
   </ul>
 
   <h2 id="purchases">4. 應用程式內購買（Google Play Billing、App Store）</h2>
@@ -232,11 +232,11 @@
   <p>對於歐洲經濟區、瑞士和英國的玩家，我們依據以下法律依據：</p>
   <ul>
     <li><strong>同意（GDPR 第 6(1)(a) 條及適用的電子隱私規則，包括斯洛維尼亞《電子通訊法》（ZEKom-2）第 225 條）：</strong>依你在 UMP
-      對話框中的選擇，為透過 Google AdMob 進行廣告儲存、衡量和個人化，以及透過 Firebase Analytics 進行遊戲分析，儲存或存取非必要的裝置識別碼。你可以隨時在<strong>設定
+      對話框中的選擇，為透過 Google AdMob 進行廣告儲存、衡量和個人化，透過 Firebase Analytics 進行遊戲分析，以及透過 Firebase Remote Config 取得遊戲設定，儲存或存取非必要的裝置識別碼。你可以隨時在<strong>設定
       → 隱私選項</strong>中撤回同意。撤回不影響撤回前已進行的處理。通知的顯示以你的權限和設定為依據。在 iPhone 上，使用 IDFA 還需要你在 App Tracking Transparency
       提示中給予許可。</li>
     <li><strong>履行契約（GDPR 第 6(1)(b) 條）：</strong>處理 Google Play 購買憑證以及 App Store 交易和權益資訊，以授予和恢復你的購買，並回覆與此相關的支援請求。</li>
-    <li><strong>正當利益（GDPR 第 6(1)(f) 條）：</strong>透過 Firebase Remote Config 提供遊戲設定、安全性、診斷和防範詐欺、回覆其他支援郵件、確立、行使或防禦法律上的請求，以及經營我們的網站。我們的利益在於提供穩定、安全、公平的遊戲並回覆你。你可以隨時反對此類處理（請參閱<a href="#rights">你的權利</a>）。</li>
+    <li><strong>正當利益（GDPR 第 6(1)(f) 條）：</strong>安全性、診斷和防範詐欺、回覆其他支援郵件、確立、行使或防禦法律上的請求，以及經營我們的網站。我們的利益在於提供穩定、安全、公平的遊戲並回覆你。你可以隨時反對此類處理（請參閱<a href="#rights">你的權利</a>）。</li>
     <li><strong>法律義務（GDPR 第 6(1)(c) 條）：</strong>在強制性會計、稅務或消費者保護法律要求時，保存或揭露記錄。</li>
   </ul>
   <p>

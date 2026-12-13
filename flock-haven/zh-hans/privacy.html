@@ -171,9 +171,9 @@
       Android 上的安装来源（Google Play Install Referrer）。据 Google 称，Google Analytics 不会记录或存储 IP 地址。</li>
     <li><strong>用户属性：</strong>达到的最高章节、购买档位（免费、去广告、VIP 或 VIP+）和构建类型（用于区分我们的测试设备和玩家）。</li>
     <li><strong>Consent Mode v2：</strong>Google Consent Mode v2 的全部四个信号（<code>ad_storage</code>、<code>analytics_storage</code>、<code>ad_user_data</code>、<code>ad_personalization</code>）在应用启动时都从
-      <code>DENIED</code> 开始（阻止用于广告和分析的存储和标识符；在适用的情况下，Firebase 仍可能发送不含 Cookie 的基本 ping），随后根据你在 UMP 中的选择进行更新。</li>
-    <li><strong>Remote Config</strong> 让我们无需更新应用即可更改游戏设置，例如广告频率、关卡的步数余量，或关闭每日提醒。应用启动时，它会发送 FID 以及应用和设备信息（例如国家、语言、时区、操作系统版本和应用标识符）——如果与
-      Analytics 关联，还会发送你应用的分析用户属性和首次打开时间——以获取这些设置。它不会被用来对你进行画像分析。</li>
+      <code>DENIED</code> 开始（阻止用于广告和分析的存储和标识符），随后根据你在 UMP 中的选择进行更新。在分析获得允许之前，Firebase Analytics 整体保持关闭；如果你撤回同意，它会再次关闭。</li>
+    <li><strong>Remote Config</strong> 让我们无需更新应用即可更改游戏设置，例如广告频率、关卡的步数余量，或关闭每日提醒。只有在分析获得允许时，它才会发送 FID 以及应用和设备信息（例如国家、语言、时区、操作系统版本和应用标识符）——如果与
+      Analytics 关联，还会发送你应用的分析用户属性和首次打开时间——以获取这些设置。否则，游戏使用内置设置。Remote Config 不会被用来对你进行画像分析。</li>
   </ul>
 
   <h2 id="purchases">4. 应用内购买（Google Play Billing、App Store）</h2>
@@ -232,11 +232,11 @@
   <p>对于欧洲经济区、瑞士和英国的玩家，我们依据以下法律依据：</p>
   <ul>
     <li><strong>同意（GDPR 第 6(1)(a) 条及适用的电子隐私规则，包括斯洛文尼亚《电子通信法》（ZEKom-2）第 225 条）：</strong>根据你在 UMP
-      对话框中的选择，为通过 Google AdMob 进行广告存储、衡量和个性化，以及通过 Firebase Analytics 进行游戏分析，存储或访问非必要的设备标识符。你可以随时在<strong>设置
+      对话框中的选择，为通过 Google AdMob 进行广告存储、衡量和个性化，通过 Firebase Analytics 进行游戏分析，以及通过 Firebase Remote Config 获取游戏设置，存储或访问非必要的设备标识符。你可以随时在<strong>设置
       → 隐私选项</strong>中撤回同意。撤回不影响撤回前已进行的处理。通知的显示基于你的权限和设置。在 iPhone 上，使用 IDFA 还需要你在 App Tracking Transparency
       提示中给予许可。</li>
     <li><strong>履行合同（GDPR 第 6(1)(b) 条）：</strong>处理 Google Play 购买令牌以及 App Store 交易和权益信息，以授予和恢复你的购买，并回复与此相关的支持请求。</li>
-    <li><strong>正当利益（GDPR 第 6(1)(f) 条）：</strong>通过 Firebase Remote Config 提供游戏配置，安全、诊断和防止欺诈，回复其他支持邮件，确立、行使或抗辩法律主张，以及运营我们的网站。我们的利益在于提供稳定、安全、公平的游戏并回复你。你可以随时反对此类处理（见<a href="#rights">你的权利</a>）。</li>
+    <li><strong>正当利益（GDPR 第 6(1)(f) 条）：</strong>安全、诊断和防止欺诈，回复其他支持邮件，确立、行使或抗辩法律主张，以及运营我们的网站。我们的利益在于提供稳定、安全、公平的游戏并回复你。你可以随时反对此类处理（见<a href="#rights">你的权利</a>）。</li>
     <li><strong>法律义务（GDPR 第 6(1)(c) 条）：</strong>在强制性会计、税务或消费者保护法律要求时保留或披露记录。</li>
   </ul>
   <p>

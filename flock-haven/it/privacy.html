@@ -214,15 +214,12 @@
       pubblicità, VIP o VIP+) e tipo di build (per separare i nostri dispositivi di test da chi gioca).</li>
     <li><strong>Consent Mode v2:</strong> tutti e quattro i segnali di Google Consent Mode v2 (<code>ad_storage</code>,
       <code>analytics_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) partono da
-      <code>DENIED</code> all'avvio dell'app (bloccando l'archiviazione e gli identificatori per pubblicità e analisi;
-      Firebase può comunque inviare ping di base senza cookie, ove applicabile) e vengono poi aggiornati in base alle tue
-      scelte in UMP.</li>
+      <code>DENIED</code> all'avvio dell'app (bloccando l'archiviazione e gli identificatori per pubblicità e analisi) e vengono poi aggiornati in base alle tue scelte in UMP. Firebase Analytics resta del tutto disattivato finché le analisi non sono consentite e viene disattivato di nuovo se revochi il consenso.</li>
     <li><strong>Remote Config</strong> ci permette di cambiare impostazioni del gioco senza aggiornare l'app, per
       esempio la frequenza della pubblicità, il margine di mosse nei livelli o lo spegnimento dei promemoria
-      giornalieri. All'avvio dell'app invia il FID insieme a informazioni sull'app e sul dispositivo (come Paese, lingua,
+      giornalieri. Solo quando le analisi sono consentite, invia il FID insieme a informazioni sull'app e sul dispositivo (come Paese, lingua,
       fuso orario, versione del sistema operativo e identificatori dell'app) — e, se collegato ad Analytics, le proprietà
-      utente di analisi della tua app e il momento della prima apertura — per ottenere queste impostazioni. Non viene
-      usato per profilarti.</li>
+      utente di analisi della tua app e il momento della prima apertura — per ottenere queste impostazioni. In caso contrario il gioco usa le sue impostazioni predefinite. Remote Config non viene usato per profilarti.</li>
   </ul>
 
   <h2 id="purchases">4. Acquisti in-app (Google Play Billing, App Store)</h2>
@@ -304,7 +301,7 @@
     <li><strong>Consenso (art. 6, par. 1, lett. a) GDPR e norme ePrivacy applicabili, compreso l'articolo 225 della
       legge slovena sulle comunicazioni elettroniche — ZEKom-2):</strong> archiviare identificatori del dispositivo non
       essenziali o accedervi per l'archiviazione, la misurazione e la personalizzazione pubblicitarie tramite Google
-      AdMob, e per le analisi di gioco tramite Firebase Analytics, secondo le scelte fatte nella finestra UMP. Puoi
+      AdMob, per le analisi di gioco tramite Firebase Analytics e per le impostazioni del gioco tramite Firebase Remote Config, secondo le scelte fatte nella finestra UMP. Puoi
       revocare il consenso in qualsiasi momento in <strong>Impostazioni → Opzioni privacy</strong>. La revoca non incide
       sul trattamento avvenuto prima. La visualizzazione delle notifiche si basa sulla tua autorizzazione e sulle tue
       impostazioni. Su iPhone, l'uso dell'IDFA richiede anche la tua autorizzazione nella richiesta App Tracking
@@ -312,8 +309,7 @@
     <li><strong>Esecuzione di un contratto (art. 6, par. 1, lett. b) GDPR):</strong> trattare i token di acquisto di
       Google Play e le informazioni sulle transazioni e sui diritti dell'App Store per concedere e ripristinare i tuoi
       acquisti, e rispondere alle richieste di assistenza che li riguardano.</li>
-    <li><strong>Legittimo interesse (art. 6, par. 1, lett. f) GDPR):</strong> fornire la configurazione del gioco
-      tramite Firebase Remote Config, sicurezza, diagnostica e prevenzione delle frodi, rispondere ad altre e-mail di
+    <li><strong>Legittimo interesse (art. 6, par. 1, lett. f) GDPR):</strong> sicurezza, diagnostica e prevenzione delle frodi, rispondere ad altre e-mail di
       assistenza, accertare, esercitare o difendere diritti in sede giudiziaria e gestire il nostro sito web. Il nostro
       interesse è offrire un gioco stabile, sicuro ed equo e risponderti. Puoi opporti a questo trattamento in qualsiasi
       momento (vedi <a href="#rights">I tuoi diritti</a>).</li>

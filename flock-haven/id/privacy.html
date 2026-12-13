@@ -210,14 +210,11 @@
       atau VIP+), dan jenis build (untuk memisahkan perangkat uji kami dari pemain).</li>
     <li><strong>Consent Mode v2:</strong> keempat sinyal Google Consent Mode v2 (<code>ad_storage</code>,
       <code>analytics_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) dimulai dengan nilai
-      <code>DENIED</code> saat aplikasi dibuka (memblokir penyimpanan dan pengenal untuk iklan dan analitik; Firebase
-      mungkin tetap mengirim ping dasar tanpa cookie jika berlaku) lalu diperbarui sesuai pilihanmu di UMP.</li>
+      <code>DENIED</code> saat aplikasi dibuka (memblokir penyimpanan dan pengenal untuk iklan dan analitik) lalu diperbarui sesuai pilihanmu di UMP. Firebase Analytics sepenuhnya nonaktif sampai analitik diizinkan, dan dinonaktifkan lagi jika kamu menarik persetujuan.</li>
     <li><strong>Remote Config</strong> memungkinkan kami mengubah pengaturan game tanpa memperbarui aplikasi, misalnya
-      frekuensi iklan, kelonggaran langkah di level, atau menonaktifkan pengingat harian. Saat aplikasi dibuka, Remote
-      Config mengirim FID bersama informasi aplikasi dan perangkat (seperti negara, bahasa, zona waktu, versi sistem
+      frekuensi iklan, kelonggaran langkah di level, atau menonaktifkan pengingat harian. Hanya jika analitik diizinkan, Remote Config mengirim FID bersama informasi aplikasi dan perangkat (seperti negara, bahasa, zona waktu, versi sistem
       operasi, dan pengenal aplikasi) — dan, jika ditautkan ke Analytics, properti pengguna analitik aplikasimu serta waktu
-      pertama kali dibuka — untuk mengambil pengaturan tersebut. Remote Config tidak digunakan untuk membuat profil
-      tentangmu.</li>
+      pertama kali dibuka — untuk mengambil pengaturan tersebut. Jika tidak, game menggunakan pengaturan bawaannya. Remote Config tidak digunakan untuk membuat profil tentangmu.</li>
   </ul>
 
   <h2 id="purchases">4. Pembelian dalam Aplikasi (Google Play Billing, App Store)</h2>
@@ -296,16 +293,14 @@
   <ul>
     <li><strong>Persetujuan (Pasal 6(1)(a) GDPR dan aturan ePrivacy yang berlaku, termasuk Pasal 225 Undang-Undang
       Komunikasi Elektronik Slovenia — ZEKom-2):</strong> menyimpan atau mengakses pengenal perangkat yang tidak esensial
-      untuk penyimpanan, pengukuran, dan personalisasi iklan melalui Google AdMob, serta untuk analitik game melalui
-      Firebase Analytics, sesuai pilihan di dialog UMP. Kamu dapat menarik persetujuan kapan saja di <strong>Pengaturan →
+      untuk penyimpanan, pengukuran, dan personalisasi iklan melalui Google AdMob, untuk analitik game melalui Firebase Analytics, serta untuk pengaturan game melalui Firebase Remote Config, sesuai pilihan di dialog UMP. Kamu dapat menarik persetujuan kapan saja di <strong>Pengaturan →
       Opsi privasi</strong>. Penarikan tidak memengaruhi pemrosesan yang terjadi sebelumnya. Penampilan notifikasi
       didasarkan pada izin dan pengaturanmu. Di iPhone, penggunaan IDFA juga memerlukan izinmu dalam permintaan App
       Tracking Transparency.</li>
     <li><strong>Pelaksanaan kontrak (Pasal 6(1)(b) GDPR):</strong> memproses token pembelian Google Play serta informasi
       transaksi dan hak App Store untuk memberikan dan memulihkan pembelianmu, serta menjawab permintaan dukungan terkait
       hal tersebut.</li>
-    <li><strong>Kepentingan sah (Pasal 6(1)(f) GDPR):</strong> menyajikan konfigurasi game melalui Firebase Remote
-      Config, keamanan, diagnostik dan pencegahan penipuan, membalas email dukungan lainnya, menetapkan, melaksanakan,
+    <li><strong>Kepentingan sah (Pasal 6(1)(f) GDPR):</strong> keamanan, diagnostik dan pencegahan penipuan, membalas email dukungan lainnya, menetapkan, melaksanakan,
       atau membela klaim hukum, dan mengoperasikan situs web kami. Kepentingan kami adalah menyediakan game yang stabil,
       aman, dan adil serta membalas pesanmu. Kamu dapat mengajukan keberatan atas pemrosesan ini kapan saja (lihat
       <a href="#rights">Hak-hakmu</a>).</li>

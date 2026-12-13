@@ -213,15 +213,11 @@
       VIP+) und Build-Typ (um unsere eigenen Testgeräte von Spielenden zu trennen).</li>
     <li><strong>Consent Mode v2:</strong> Alle vier Signale von Google Consent Mode v2 (<code>ad_storage</code>,
       <code>analytics_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) stehen beim Start der
-      App auf <code>DENIED</code> (das blockiert Speicherung und Kennungen für Werbung und Analysen; Firebase kann
-      gegebenenfalls weiterhin einfache cookielose Pings senden) und werden dann anhand deiner Auswahl in UMP
-      aktualisiert.</li>
+      App auf <code>DENIED</code> (das blockiert Speicherung und Kennungen für Werbung und Analysen) und werden dann anhand deiner Auswahl in UMP aktualisiert. Firebase Analytics bleibt insgesamt ausgeschaltet, bis Analysen erlaubt sind, und wird wieder ausgeschaltet, wenn du deine Einwilligung widerrufst.</li>
     <li><strong>Remote Config</strong> ermöglicht es uns, Spieleinstellungen ohne App-Update zu ändern, zum Beispiel die
-      Werbehäufigkeit, den Zugpuffer in Levels oder das Abschalten täglicher Erinnerungen. Beim Start der App sendet es
-      die FID zusammen mit App- und Geräteinformationen (etwa Land, Sprache, Zeitzone, Betriebssystemversion und
+      Werbehäufigkeit, den Zugpuffer in Levels oder das Abschalten täglicher Erinnerungen. Nur wenn Analysen erlaubt sind, sendet es die FID zusammen mit App- und Geräteinformationen (etwa Land, Sprache, Zeitzone, Betriebssystemversion und
       App-Kennungen) — und, wenn es mit Analytics verknüpft ist, die Analytics-Nutzereigenschaften deiner App und den
-      Zeitpunkt des ersten Öffnens —, um diese Einstellungen abzurufen. Es wird nicht genutzt, um ein Profil von dir zu
-      erstellen.</li>
+      Zeitpunkt des ersten Öffnens —, um diese Einstellungen abzurufen. Andernfalls nutzt das Spiel seine eingebauten Einstellungen. Remote Config wird nicht genutzt, um ein Profil von dir zu erstellen.</li>
   </ul>
 
   <h2 id="purchases">4. In-App-Käufe (Google Play Billing, App Store)</h2>
@@ -302,8 +298,7 @@
   <ul>
     <li><strong>Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und anwendbare ePrivacy-Vorschriften, einschließlich Art. 225
       des slowenischen Gesetzes über elektronische Kommunikation — ZEKom-2):</strong> Speichern von oder Zugriff auf
-      nicht notwendige Gerätekennungen für Werbespeicherung, -messung und -personalisierung über Google AdMob sowie für
-      Spielanalysen über Firebase Analytics, so wie du es im UMP-Dialog auswählst. Du kannst deine Einwilligung jederzeit
+      nicht notwendige Gerätekennungen für Werbespeicherung, -messung und -personalisierung über Google AdMob für Spielanalysen über Firebase Analytics sowie für Spieleinstellungen über Firebase Remote Config, so wie du es im UMP-Dialog auswählst. Du kannst deine Einwilligung jederzeit
       unter <strong>Einstellungen → Datenschutzoptionen</strong> widerrufen. Der Widerruf berührt nicht die Verarbeitung,
       die vorher stattgefunden hat. Das Anzeigen von Mitteilungen beruht auf deiner Erlaubnis und deinen Einstellungen.
       Auf dem iPhone setzt die Nutzung des IDFA außerdem deine Erlaubnis in der Abfrage „App Tracking Transparency“
@@ -311,8 +306,7 @@
     <li><strong>Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO):</strong> Verarbeitung von Google-Play-Kauf-Tokens sowie
       App-Store-Transaktionsinformationen und Berechtigungen, um deine Käufe freizuschalten und wiederherzustellen, und
       Beantwortung von Support-Anfragen dazu.</li>
-    <li><strong>Berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO):</strong> Bereitstellung der Spielkonfiguration
-      über Firebase Remote Config, Sicherheit, Diagnose und Betrugsprävention, Beantwortung anderer Support-E-Mails,
+    <li><strong>Berechtigte Interessen (Art. 6 Abs. 1 lit. f DSGVO):</strong> Sicherheit, Diagnose und Betrugsprävention, Beantwortung anderer Support-E-Mails,
       Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen und Betrieb unserer Website. Unser Interesse ist
       es, ein stabiles, sicheres und faires Spiel anzubieten und dir zu antworten. Du kannst dieser Verarbeitung
       jederzeit widersprechen (siehe <a href="#rights">Deine Rechte</a>).</li>

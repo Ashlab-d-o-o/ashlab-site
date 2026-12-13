@@ -204,14 +204,11 @@
       veya VIP+) ve derleme türü (test cihazlarımızı oyunculardan ayırmak için).</li>
     <li><strong>Consent Mode v2:</strong> dört Google Consent Mode v2 sinyalinin tamamı (<code>ad_storage</code>,
       <code>analytics_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) uygulama
-      başladığında <code>DENIED</code> olarak başlar (reklam ve analitik için depolamayı ve tanımlayıcıları engeller;
-      Firebase, geçerli olduğu yerlerde yine de çerezsiz temel ping'ler gönderebilir) ve ardından UMP'deki seçimlerine
-      göre güncellenir.</li>
+      başladığında <code>DENIED</code> olarak başlar (reklam ve analitik için depolamayı ve tanımlayıcıları engeller) ve ardından UMP'deki seçimlerine göre güncellenir. Firebase Analytics, analitiğe izin verilene kadar tamamen kapalı kalır ve rızanı geri çekersen yeniden kapatılır.</li>
     <li><strong>Remote Config</strong>, uygulamayı güncellemeden oyun ayarlarını değiştirmemizi sağlar; örneğin reklam
-      sıklığını, seviyelerdeki hamle payını veya günlük hatırlatıcıların kapatılmasını. Uygulama başladığında bu
-      ayarları almak için FID'yi uygulama ve cihaz bilgileriyle (ülke, dil, saat dilimi, işletim sistemi sürümü ve
+      sıklığını, seviyelerdeki hamle payını veya günlük hatırlatıcıların kapatılmasını. Yalnızca analitiğe izin verildiğinde, bu ayarları almak için FID'yi uygulama ve cihaz bilgileriyle (ülke, dil, saat dilimi, işletim sistemi sürümü ve
       uygulama tanımlayıcıları gibi) — ve Analytics'e bağlıysa uygulamanın analitik kullanıcı özellikleri ile ilk açılış
-      zamanıyla — birlikte gönderir. Seni profillemek için kullanılmaz.</li>
+      zamanıyla — birlikte gönderir. Aksi halde oyun kendi yerleşik ayarlarını kullanır. Remote Config seni profillemek için kullanılmaz.</li>
   </ul>
 
   <h2 id="purchases">4. Uygulama İçi Satın Alımlar (Google Play Billing, App Store)</h2>
@@ -290,7 +287,7 @@
   <ul>
     <li><strong>Açık rıza (GDPR Md. 6(1)(a) ve Slovenya Elektronik Haberleşme Kanunu'nun — ZEKom-2 — 225. maddesi dahil
       geçerli ePrivacy kuralları):</strong> UMP penceresindeki seçimlerine göre, Google AdMob aracılığıyla reklam
-      depolama, ölçüm ve kişiselleştirme ile Firebase Analytics aracılığıyla oyun analitiği için zorunlu olmayan cihaz
+      depolama, ölçüm ve kişiselleştirme Firebase Analytics aracılığıyla oyun analitiği ve Firebase Remote Config aracılığıyla oyun ayarları için zorunlu olmayan cihaz
       tanımlayıcılarını saklamak veya bunlara erişmek. Rızanı istediğin zaman <strong>Ayarlar → Gizlilik
       seçenekleri</strong> bölümünden geri çekebilirsin. Geri çekme, ondan önce yapılan işlemeyi etkilemez. Bildirim
       gösterilmesi senin iznine ve ayarlarına dayanır. iPhone'da IDFA kullanımı ayrıca App Tracking Transparency
@@ -298,8 +295,7 @@
     <li><strong>Sözleşmenin ifası (GDPR Md. 6(1)(b)):</strong> satın alımlarını vermek ve geri yüklemek için Google Play
       satın alma jetonlarını ve App Store işlem ve hak bilgilerini işlemek ve bunlarla ilgili destek taleplerini
       yanıtlamak.</li>
-    <li><strong>Meşru menfaat (GDPR Md. 6(1)(f)):</strong> Firebase Remote Config ile oyun yapılandırmasını sunmak,
-      güvenlik, tanılama ve dolandırıcılığı önleme, diğer destek e-postalarını yanıtlamak, hukuki talepleri tespit etmek,
+    <li><strong>Meşru menfaat (GDPR Md. 6(1)(f)):</strong> güvenlik, tanılama ve dolandırıcılığı önleme, diğer destek e-postalarını yanıtlamak, hukuki talepleri tespit etmek,
       kullanmak veya savunmak ve web sitemizi işletmek. Menfaatimiz, istikrarlı, güvenli ve adil bir oyun sunmak ve sana
       yanıt vermektir. Bu işlemeye istediğin zaman itiraz edebilirsin (bkz. <a href="#rights">Hakların</a>).</li>
     <li><strong>Hukuki yükümlülük (GDPR Md. 6(1)(c)):</strong> emredici muhasebe, vergi veya tüketici koruma hukuku

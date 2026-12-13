@@ -218,14 +218,12 @@
     <li><strong>Consent Mode v2&nbsp;:</strong> les quatre signaux de Google Consent Mode v2
       (<code>ad_storage</code>, <code>analytics_storage</code>, <code>ad_user_data</code>,
       <code>ad_personalization</code>) sont à <code>DENIED</code> au lancement de l'app (ce qui bloque le stockage et les
-      identifiants publicitaires et analytiques&nbsp;; Firebase peut encore envoyer des pings de base sans cookies le cas
-      échéant), puis sont mis à jour selon tes choix dans l'UMP.</li>
+      identifiants publicitaires et analytiques), puis sont mis à jour selon tes choix dans l'UMP. Firebase Analytics reste entièrement désactivé tant que les statistiques ne sont pas autorisées, et il est de nouveau désactivé si tu retires ton consentement.</li>
     <li><strong>Remote Config</strong> nous permet de modifier des réglages du jeu sans mise à jour de l'app, par exemple
-      la fréquence des publicités, la marge de coups sur les niveaux ou la désactivation des rappels quotidiens. Au
-      lancement de l'app, il envoie le FID avec des informations sur l'app et l'appareil (comme le pays, la langue, le
+      la fréquence des publicités, la marge de coups sur les niveaux ou la désactivation des rappels quotidiens. Uniquement lorsque les statistiques sont autorisées, il envoie le FID avec des informations sur l'app et l'appareil (comme le pays, la langue, le
       fuseau horaire, la version du système d'exploitation et les identifiants de l'app) — et, lorsqu'il est lié à
       Analytics, les propriétés utilisateur analytiques de ton app et l'horodatage de la première ouverture — pour
-      récupérer ces réglages. Il n'est pas utilisé pour établir ton profil.</li>
+      récupérer ces réglages. Sinon, le jeu utilise ses réglages intégrés. Remote Config n'est pas utilisé pour établir ton profil.</li>
   </ul>
 
   <h2 id="purchases">4. Achats intégrés (Google Play Billing, App Store)</h2>
@@ -309,7 +307,7 @@
     <li><strong>Consentement (art. 6, par. 1, point a) du RGPD et règles ePrivacy applicables, y compris l'article 225 de
       la loi slovène sur les communications électroniques — ZEKom-2)&nbsp;:</strong> stocker des identifiants
       d'appareil non essentiels ou y accéder pour le stockage, la mesure et la personnalisation publicitaires via Google
-      AdMob, et pour les statistiques de jeu via Firebase Analytics, selon tes choix dans la fenêtre UMP. Tu peux retirer
+      AdMob, pour les statistiques de jeu via Firebase Analytics et pour les réglages du jeu via Firebase Remote Config, selon tes choix dans la fenêtre UMP. Tu peux retirer
       ton consentement à tout moment dans <strong>Paramètres → Options de confidentialité</strong>. Le retrait n'affecte
       pas les traitements effectués avant celui-ci. L'affichage des notifications repose sur ton autorisation et tes
       paramètres. Sur iPhone, l'utilisation de l'IDFA nécessite aussi ton autorisation dans la demande App Tracking
@@ -317,8 +315,7 @@
     <li><strong>Exécution d'un contrat (art. 6, par. 1, point b) du RGPD)&nbsp;:</strong> traitement des jetons d'achat
       Google Play, des informations de transaction de l'App Store et des droits d'achat pour accorder et restaurer tes
       achats, et réponses aux demandes d'assistance à leur sujet.</li>
-    <li><strong>Intérêts légitimes (art. 6, par. 1, point f) du RGPD)&nbsp;:</strong> fourniture de la configuration du
-      jeu via Firebase Remote Config, sécurité, diagnostic et prévention de la fraude, réponses aux autres e-mails
+    <li><strong>Intérêts légitimes (art. 6, par. 1, point f) du RGPD)&nbsp;:</strong> sécurité, diagnostic et prévention de la fraude, réponses aux autres e-mails
       d'assistance, constatation, exercice ou défense de droits en justice, et fonctionnement de notre site web. Notre
       intérêt est de proposer un jeu stable, sûr et équitable et de te répondre. Tu peux t'opposer à ce traitement à tout
       moment (voir <a href="#rights">Tes droits</a>).</li>

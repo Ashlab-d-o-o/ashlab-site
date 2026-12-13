@@ -187,10 +187,10 @@
       위해).</li>
     <li><strong>Consent Mode v2:</strong> Google Consent Mode v2의 네 가지 신호(<code>ad_storage</code>, <code>analytics_storage</code>,
       <code>ad_user_data</code>, <code>ad_personalization</code>)는 모두 앱 시작 시 <code>DENIED</code>로 시작하고(광고와 분석을 위한 저장소와
-      식별자를 차단해요. 해당하는 경우 Firebase는 쿠키 없는 기본 핑을 보낼 수 있어요), 이후 UMP에서 한 선택에 따라 업데이트돼요.</li>
+      식별자를 차단해요), 이후 UMP에서 한 선택에 따라 업데이트돼요. Firebase Analytics는 분석이 허용될 때까지 전체가 꺼져 있고, 동의를 철회하면 다시 꺼져요.</li>
     <li><strong>Remote Config</strong>를 사용하면 앱을 업데이트하지 않고도 게임 설정을 바꿀 수 있어요. 예를 들어 광고 빈도, 레벨의 이동 여유분, 매일
-      알림 끄기 등이에요. 앱이 시작될 때 이 설정을 가져오기 위해 FID를 앱 및 기기 정보(국가, 언어, 시간대, 운영체제 버전, 앱 식별자 등)와 함께
-      보내며, Analytics와 연결된 경우 앱의 분석 사용자 속성과 최초 실행 시간도 함께 보내요. 이용자를 프로파일링하는 데는 사용하지 않아요.</li>
+      알림 끄기 등이에요. 분석이 허용된 경우에만 이 설정을 가져오기 위해 FID를 앱 및 기기 정보(국가, 언어, 시간대, 운영체제 버전, 앱 식별자 등)와 함께
+      보내며, Analytics와 연결된 경우 앱의 분석 사용자 속성과 최초 실행 시간도 함께 보내요. 허용되지 않은 경우 게임은 내장된 설정을 사용해요. Remote Config는 이용자를 프로파일링하는 데 사용하지 않아요.</li>
   </ul>
 
   <h2 id="purchases">4. 인앱 구매(Google Play 결제, App Store)</h2>
@@ -255,12 +255,12 @@
   <p>EEA, 스위스, 영국의 플레이어에 대해 저희는 다음 법적 근거에 따라 처리해요.</p>
   <ul>
     <li><strong>동의(GDPR 제6조 제1항 (a) 및 슬로베니아 전자통신법(ZEKom-2) 제225조를 포함한 적용 가능한 ePrivacy 규정):</strong> UMP 화면에서 한
-      선택에 따라 Google AdMob을 통한 광고용 저장, 측정, 맞춤화와 Firebase Analytics를 통한 게임 분석을 위해 필수가 아닌 기기 식별자를 저장하거나
+      선택에 따라 Google AdMob을 통한 광고용 저장, 측정, 맞춤화, Firebase Analytics를 통한 게임 분석, Firebase Remote Config를 통한 게임 설정을 위해 필수가 아닌 기기 식별자를 저장하거나
       이에 접근하는 것. 동의는 <strong>설정 → 개인정보 설정</strong>에서 언제든지 철회할 수 있어요. 철회해도 그 전에 이루어진 처리에는 영향이 없어요.
       알림 표시는 이용자의 허용과 설정에 근거해요. iPhone에서 IDFA를 사용하려면 App Tracking Transparency 확인 창에서의 허용도 필요해요.</li>
     <li><strong>계약 이행(GDPR 제6조 제1항 (b)):</strong> 구매를 부여하고 복원하기 위해 Google Play 구매 토큰과 App Store 거래 및 혜택 정보를
       처리하고, 이와 관련된 지원 요청에 답하는 것.</li>
-    <li><strong>정당한 이익(GDPR 제6조 제1항 (f)):</strong> Firebase Remote Config를 통한 게임 설정 제공, 보안, 진단 및 부정 행위 방지, 기타 지원
+    <li><strong>정당한 이익(GDPR 제6조 제1항 (f)):</strong> 보안, 진단 및 부정 행위 방지, 기타 지원
       이메일에 대한 답장, 법적 청구의 입증·행사·방어, 웹사이트 운영. 저희의 이익은 안정적이고 안전하며 공정한 게임을 제공하고 이용자에게 답하는
       거예요. 이 처리에는 언제든지 이의를 제기할 수 있어요(<a href="#rights">이용자의 권리</a> 참고).</li>
     <li><strong>법적 의무(GDPR 제6조 제1항 (c)):</strong> 회계, 세무 또는 소비자 보호에 관한 강행 법규가 요구하는 경우 기록을 보관하거나 공개하는
